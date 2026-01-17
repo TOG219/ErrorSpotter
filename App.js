@@ -1,20 +1,72 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import AccountScreen from "./src/screens/AccountScreen";
+import AwardScreen from "./src/screens/AwardScreen";
+import ChallengeScreen from "./src/screens/ChallengeScreen";
+import HomeScreen from "./src/screens/HomeScreen";
+import LeaderboardScreen from "./src/screens/LeaderboardScreen";
+import LogInScreen from "./src/screens/LogInScreen";
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+
+export const App = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="HomeScreen"
+        screenOptions={{
+          headerStyle: { backgroundColor: "black" },
+          headerTintColor: "white",
+        }}
+      >
+        <Stack.Screen
+          name="HomeScreen"
+          component={HomeScreen}
+          options={{ title: "Home Screen" }}
+        />
+
+        <Stack.Screen
+          name="AccountScreen"
+          component={AccountScreen}
+          options={{ title: "Account Screen" }}
+        />
+
+        <Stack.Screen
+          name="AwardScreen"
+          component={AwardScreen}
+          options={{ title: "Award Screen" }}
+        />
+
+        <Stack.Screen
+          name="ChallengeScreen"
+          component={ChallengeScreen}
+          options={{ title: "Challenge Screen" }}
+        />
+
+        <Stack.Screen
+          name="LeaderboardScreen"
+          component={LeaderboardScreen}
+          options={{ title: "Leaderboard Screen" }}
+        />
+
+        <Stack.Screen
+          name="LogInScreen"
+          component={LogInScreen}
+          options={{ title: "LogInScreen" }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
+
+export default App;
