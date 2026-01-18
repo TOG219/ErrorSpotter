@@ -1,11 +1,16 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Screen from "../layout/Screen";
 
 const HomeScreen = () => {
   // Initialisations ---------------------
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
-  return <Text>Home Screen</Text>;
+  return (
+    <Screen>
+      <Text>Home Screen</Text>
+    </Screen>
+  );
 };
 
 const styles = StyleSheet.create({});

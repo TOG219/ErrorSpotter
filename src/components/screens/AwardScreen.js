@@ -1,11 +1,16 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Screen from "../layout/Screen";
 
 const AwardScreen = () => {
   // Initialisations ---------------------
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
-  return <Text>Award Screen</Text>;
+  return (
+    <Screen>
+      <Text>Award Screen</Text>
+    </Screen>
+  );
 };
 
 const styles = StyleSheet.create({});
