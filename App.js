@@ -1,12 +1,12 @@
 import { StyleSheet, Text, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AccountScreen from "./src/screens/AccountScreen";
-import AwardScreen from "./src/screens/AwardScreen";
-import ChallengeScreen from "./src/screens/ChallengeScreen";
-import HomeScreen from "./src/screens/HomeScreen";
-import LeaderboardScreen from "./src/screens/LeaderboardScreen";
-import LogInScreen from "./src/screens/LogInScreen";
+import AccountScreen from "./src/components/screens/AccountScreen";
+import AwardScreen from "./src/components/screens/AwardScreen";
+import ChallengeScreen from "./src/components/screens/ChallengeScreen";
+import HomeScreen from "./src/components/screens/HomeScreen";
+import LeaderboardScreen from "./src/components/screens/LeaderboardScreen";
+import LogInScreen from "./src/components/screens/LogInScreen";
 
 const Stack = createNativeStackNavigator();
 
