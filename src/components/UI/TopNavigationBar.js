@@ -4,12 +4,22 @@ import users from "../../data/users";
 
 const TopNavigationBar = () => {
   // Initialisations ---------------------
-  // State -------------------------------
-  // Handlers ----------------------------
-  // View --------------------------------
   const user = users && users.length ? users[0] : null;
   if (!user) return null;
 
+  // State -------------------------------
+
+  // Handlers ----------------------------
+  const getDynamicStyles = (progress) => ({
+    progressFill: {
+      flex: progress,
+    },
+    progressEmpty: {
+      flex: 1 - progress,
+    },
+  });
+
+  // View --------------------------------
   const level = Math.floor(user.TotalExpiriance / 100);
   const progress = (user.TotalExpiriance % 100) / 100; // fraction towards next level
   const dyn = getDynamicStyles(progress);
