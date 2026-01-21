@@ -20,8 +20,8 @@ const TopNavigationBar = () => {
   });
 
   // View --------------------------------
-  const level = Math.floor(user.TotalExpiriance / 100);
-  const progress = (user.TotalExpiriance % 100) / 100; // fraction towards next level
+  const level = Math.floor(user.TotalExperience / 100);
+  const progress = (user.TotalExperience % 100) / 100; // fraction towards next level
   const dyn = getDynamicStyles(progress);
 
   return (
