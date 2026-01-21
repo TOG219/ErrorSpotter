@@ -121,13 +121,4 @@ const styles = StyleSheet.create({
   },
 });
 
-const getDynamicStyles = (progress) => ({
-  progressFill: {
-    flex: progress,
-  },
-  progressEmpty: {
-    flex: 1 - progress,
-  },
-});
-
 export default TopNavigationBar;
