@@ -1,13 +1,18 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Screen from "../layout/Screen";
 
-const LogInScreen = () => {
+const AwardScreen = () => {
   // Initialisations ---------------------
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
-  return <Text>Log In Screen</Text>;
+  return (
+    <Screen>
+      <Text>Award Screen</Text>
+    </Screen>
+  );
 };
 
 const styles = StyleSheet.create({});
 
-export default LogInScreen;
+export default AwardScreen;
