@@ -1,8 +1,8 @@
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View, Pressable } from "react-native";
 import users from "../../data/users";
 
-const TopNavigationBar = () => {
+const TopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
   const user = users && users.length ? users[0] : null;
   if (!user) return null;
@@ -39,15 +39,20 @@ const TopNavigationBar = () => {
       </View>
 
       <View style={styles.avatarWrap}>
-        {user.ProfilePicture ? (
-          <Image source={{ uri: user.ProfilePicture }} style={styles.avatar} />
-        ) : (
-          <View style={styles.avatarPlaceholder}>
-            <Text style={styles.avatarInitial}>
-              {user.Username?.charAt(0) || "U"}
-            </Text>
-          </View>
-        )}
+        <Pressable onPress={() => navigation.navigate("AccountScreen")}>
+          {user.ProfilePicture ? (
+            <Image
+              source={{ uri: user.ProfilePicture }}
+              style={styles.avatar}
+            />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <Text style={styles.avatarInitial}>
+                {user.Username?.charAt(0) || "U"}
+              </Text>
+            </View>
+          )}
+        </Pressable>
       </View>
     </View>
   );
@@ -110,7 +115,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "#ffffff",
     alignItems: "center",
     justifyContent: "center",
   },

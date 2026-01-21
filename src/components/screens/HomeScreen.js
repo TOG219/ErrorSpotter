@@ -2,14 +2,14 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 
-const HomeScreen = () => {
+const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
   return (
     <Screen>
-      <TopNavigationBar />
+      <TopNavigationBar navigation={navigation} />
       <Text>Home Screen</Text>
     </Screen>
   );
