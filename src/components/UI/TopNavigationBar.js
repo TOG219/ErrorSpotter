@@ -59,6 +59,7 @@ const TopNavigationBar = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
+  //TODO update styling to match designs
   container: {
     flexDirection: "row",
     alignItems: "center",
