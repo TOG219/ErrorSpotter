@@ -13,6 +13,7 @@ const AccountTopNavigationBar = ({ navigation }) => {
 
   // View --------------------------------
 
+  //Leave Streak counter here or replace?
   return (
     <View style={styles.container}>
       <View style={styles.streakBox}>
