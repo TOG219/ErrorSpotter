@@ -9,6 +9,7 @@ import {
 import Screen from "../layout/Screen";
 import users from "../../data/users";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
+import LevelProgressBar from "../UI/LevelProgressBar";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -51,10 +52,7 @@ const AccountScreen = ({ navigation }) => {
           <Text style={styles.cardTitle}>{user.Username}</Text>
           <Text style={styles.levelLabel}>Level {level}</Text>
 
-          <View style={styles.progressTrack}>
-            <View style={[styles.progressFill, { flex: progress }]} />
-            <View style={[styles.progressEmpty, { flex: 1 - progress }]} />
-          </View>
+          <LevelProgressBar progress={progress} style={{ marginBottom: 12 }} />
 
           <View style={styles.statsList}>
             <Text style={styles.statRow}>
@@ -135,21 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 8,
   },
-  progressTrack: {
-    height: 18,
-    width: "100%",
-    backgroundColor: "#bfbfbf",
-    borderRadius: 6,
-    overflow: "hidden",
-    flexDirection: "row",
-    marginBottom: 12,
-  },
-  progressFill: {
-    backgroundColor: "#4a4a4a",
-  },
-  progressEmpty: {
-    backgroundColor: "#e6e6e6",
-  },
+
   statsList: {
     width: "100%",
     marginBottom: 12,

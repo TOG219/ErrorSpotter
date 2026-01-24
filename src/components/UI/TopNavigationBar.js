@@ -1,6 +1,7 @@
 import React from "react";
 import { Image, StyleSheet, Text, View, Pressable } from "react-native";
 import users from "../../data/users";
+import LevelProgressBar from "./LevelProgressBar";
 
 const TopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
@@ -10,19 +11,10 @@ const TopNavigationBar = ({ navigation }) => {
   // State -------------------------------
 
   // Handlers ----------------------------
-  const getDynamicStyles = (progress) => ({
-    progressFill: {
-      flex: progress,
-    },
-    progressEmpty: {
-      flex: 1 - progress,
-    },
-  });
 
   // View --------------------------------
   const level = Math.floor(user.TotalExperience / 100);
   const progress = (user.TotalExperience % 100) / 100; // fraction towards next level
-  const dyn = getDynamicStyles(progress);
 
   return (
     <View style={styles.container}>
@@ -32,10 +24,7 @@ const TopNavigationBar = ({ navigation }) => {
 
       <View style={styles.levelBox}>
         <Text style={styles.levelLabel}>Level {level}</Text>
-        <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, dyn.progressFill]} />
-          <View style={[styles.progressEmpty, dyn.progressEmpty]} />
-        </View>
+        <LevelProgressBar progress={progress} />
       </View>
 
       <View style={styles.avatarWrap}>
