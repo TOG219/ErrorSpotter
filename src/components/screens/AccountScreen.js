@@ -10,7 +10,7 @@ import Screen from "../layout/Screen";
 import users from "../../data/users";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 
-const AccountScreen = () => {
+const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
   const user = users && users.length ? users[0] : null;
   if (!user) return null;
@@ -19,7 +19,7 @@ const AccountScreen = () => {
   // View --------------------------------
   return (
     <Screen>
-      <AccountTopNavigationBar />
+      <AccountTopNavigationBar navigation={navigation} />
       <View style={styles.container}>
         <View style={styles.avatarWrap}>
           {user.ProfilePicture ? (
