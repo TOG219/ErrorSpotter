@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import Screen from "../layout/Screen";
 import users from "../../data/users";
-import TopNavigationBar from "../UI/TopNavigationBar";
+import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 
 const AccountScreen = () => {
   // Initialisations ---------------------
@@ -19,7 +19,7 @@ const AccountScreen = () => {
   // View --------------------------------
   return (
     <Screen>
-      <TopNavigationBar />
+      <AccountTopNavigationBar />
       <View style={styles.container}>
         <View style={styles.avatarWrap}>
           {user.ProfilePicture ? (
