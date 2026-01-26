@@ -1,20 +1,99 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
+import users from "../../data/users";
+import { determineRank } from "../../data/rank";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
+  const user = users && users.length ? users[0] : null;
+  const currentRank = user ? determineRank(user.CurrentPoints) : "";
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
+
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
-      <Text>Home Screen</Text>
+      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.difficultyWrap}>
+          <Pressable style={styles.diffButton} onPress={() => {}}>
+            <Text style={styles.diffText}>Easy (Beginner)</Text>
+          </Pressable>
+          <Pressable style={styles.diffButton} onPress={() => {}}>
+            <Text style={styles.diffText}>Medium</Text>
+          </Pressable>
+          <Pressable style={styles.diffButton} onPress={() => {}}>
+            <Text style={styles.diffText}>Hard</Text>
+          </Pressable>
+        </View>
+
+        <Pressable
+          style={styles.leaderboardButton}
+          onPress={() => navigation.navigate("LeaderboardScreen")}
+        >
+          <Text style={styles.leaderboardText}>Leaderboard</Text>
+        </Pressable>
+
+        <View style={styles.rankWrap}>
+          <Text style={styles.rankText}>{currentRank}</Text>
+        </View>
+      </ScrollView>
     </Screen>
   );
 };
-
-const styles = StyleSheet.create({});
+//TODO Update syling to match other screens
+const styles = StyleSheet.create({
+  container: {
+    alignItems: "center",
+    paddingVertical: 24,
+  },
+  difficultyWrap: {
+    width: 320,
+    height: 260,
+    backgroundColor: "#bfbfbf",
+    alignItems: "center",
+    justifyContent: "space-around",
+    paddingVertical: 12,
+    borderRadius: 6,
+  },
+  diffButton: {
+    width: 280,
+    height: 56,
+    backgroundColor: "transparent",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  diffText: {
+    color: "#fff",
+    fontSize: 18,
+  },
+  leaderboardButton: {
+    marginTop: 18,
+    width: 280,
+    height: 64,
+    backgroundColor: "#bfbfbf",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+  },
+  leaderboardText: {
+    color: "#fff",
+    fontSize: 20,
+  },
+  rankWrap: {
+    marginTop: 16,
+    width: 280,
+    height: 64,
+    backgroundColor: "#bfbfbf",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+  },
+  rankText: {
+    color: "#fff",
+    fontSize: 20,
+  },
+});
 
 export default HomeScreen;
