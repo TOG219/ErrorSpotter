@@ -5,7 +5,7 @@ const users = [
     Email: "Snake@gmail.com",
     Password: "1234",
     ProfilePicture: null,
-    //AccountLevel: 23, Calculate by using TotalExperience, TotalExperience 2386 = Level 23, TotalExperience to also be used to show the level "bar"
+    //AccountLevel: 23, Calculate by using TotalExperience, TotalExperience 2386 = Level 23, TotalExperience to also be used to show the level bar
     TotalExperience: 2386,
     LifeTimePoints: 800,
     CurrentPoints: 500,

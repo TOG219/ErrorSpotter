@@ -14,7 +14,7 @@ export const App = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="HomeScreen"
+        initialRouteName="HomeScreen" //HomeScreen AccountScreen
         screenOptions={{
           headerStyle: { backgroundColor: "black" },
           headerTintColor: "white",
