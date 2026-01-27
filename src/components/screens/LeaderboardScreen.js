@@ -27,7 +27,7 @@ const LeaderboardScreen = ({ navigation }) => {
     if (!currentRegion) return sorted;
 
     return sorted.filter((u) => u.Region === currentRegion);
-  }, [filter, users, currentRegion]);
+  }, [filter, currentRegion]);
 
   return (
     <Screen>
