@@ -6,7 +6,7 @@ import users from "../../data/users";
 
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const CURRENT_USER_ID = 1; // TODO: replace with real auth/current-user source
+  const currentUser = users && users.length ? users[0] : null;
 
   // State -------------------------------
   const [filter, setFilter] = useState("Global");
@@ -17,7 +17,7 @@ const LeaderboardScreen = ({ navigation }) => {
 
   // View --------------------------------
   // Possibly show abbreviation of region eg. EU, AUS etc?
-  const currentRegion = users.find((u) => u.UserID === CURRENT_USER_ID)?.Region;
+  const currentRegion = currentUser?.Region;
 
   const displayed = useMemo(() => {
     const sorted = [...users].sort(
@@ -40,7 +40,7 @@ const LeaderboardScreen = ({ navigation }) => {
           ) : null}
           <ScrollView style={styles.list}>
             {displayed.map((u, i) => {
-              const isCurrent = u.UserID === CURRENT_USER_ID;
+              const isCurrent = currentUser && u.UserID === currentUser.UserID;
               return (
                 <View
                   key={u.UserID ?? i}
