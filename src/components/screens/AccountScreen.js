@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import Screen from "../layout/Screen";
 import users from "../../data/users";
+import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
 
@@ -18,14 +19,7 @@ const AccountScreen = ({ navigation }) => {
   const level = Math.floor(user.TotalExperience / 100);
   const progress = (user.TotalExperience % 100) / 100;
 
-  //Placeholder rank values
-  const determineRank = (points) => {
-    if (points >= 2000) return "Platinum 2";
-    if (points >= 1500) return "Platinum 1";
-    if (points >= 1000) return "Gold 1";
-    if (points >= 500) return "Silver 1";
-    return "Bronze 1";
-  };
+  // rank determination moved to src/data/rank.js
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
