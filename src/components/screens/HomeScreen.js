@@ -8,6 +8,7 @@ const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
   const user = users && users.length ? users[0] : null;
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
+  if (!user) return null;
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
