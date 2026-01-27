@@ -43,6 +43,7 @@ const HomeScreen = ({ navigation }) => {
   );
 };
 //TODO Update syling to match other screens
+//Fix box sizes to match design
 const styles = StyleSheet.create({
   container: {
     alignItems: "center",
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
   difficultyWrap: {
     width: 320,
     height: 260,
-    backgroundColor: "#bfbfbf",
+    backgroundColor: "#d3d3d3",
     alignItems: "center",
     justifyContent: "space-around",
     paddingVertical: 12,
@@ -72,7 +73,7 @@ const styles = StyleSheet.create({
     marginTop: 18,
     width: 280,
     height: 64,
-    backgroundColor: "#bfbfbf",
+    backgroundColor: "#d3d3d3",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     width: 280,
     height: 64,
-    backgroundColor: "#bfbfbf",
+    backgroundColor: "#d3d3d3",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
