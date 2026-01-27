@@ -137,9 +137,6 @@ const styles = StyleSheet.create({
   currentItemText: {
     fontWeight: "700",
   },
-  placeholderItemText: {
-    color: "rgba(255,255,255,0.5)",
-  },
   regionLabel: {
     color: "#fff",
     fontSize: 22,
