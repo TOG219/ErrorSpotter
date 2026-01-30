@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import React, { useState, useMemo } from "react";
+import Leaderboard from "../UI/Leaderboard";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import users from "../../data/users";
@@ -7,7 +8,6 @@ import users from "../../data/users";
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
   const currentUser = users && users.length ? users[0] : null;
-
   // State -------------------------------
   const [filter, setFilter] = useState("Global");
 
@@ -16,17 +16,12 @@ const LeaderboardScreen = ({ navigation }) => {
   const setRegional = () => setFilter("Regional");
 
   // View --------------------------------
-  // Possibly show abbreviation of region eg. EU, AUS etc?
   const currentRegion = currentUser?.Region;
 
-  const displayed = useMemo(() => {
-    const sorted = [...users].sort(
-      (a, b) => (b.CurrentPoints || 0) - (a.CurrentPoints || 0),
-    );
-    if (filter === "Global") return sorted;
-    if (!currentRegion) return sorted;
-
-    return sorted.filter((u) => u.Region === currentRegion);
+  const displayedUsers = useMemo(() => {
+    if (filter === "Global") return users;
+    if (!currentRegion) return users;
+    return users.filter((u) => u.Region === currentRegion);
   }, [filter, currentRegion]);
 
   return (
@@ -38,27 +33,7 @@ const LeaderboardScreen = ({ navigation }) => {
           {filter === "Regional" && currentRegion ? (
             <Text style={styles.regionLabel}>{currentRegion}</Text>
           ) : null}
-          <ScrollView style={styles.list}>
-            {displayed.map((u, i) => {
-              const isCurrent = currentUser && u.UserID === currentUser.UserID;
-              return (
-                <View
-                  key={u.UserID ?? i}
-                  style={[styles.item, isCurrent && styles.currentItem]}
-                >
-                  <Text
-                    style={[
-                      styles.itemText,
-                      isCurrent && styles.currentItemText,
-                    ]}
-                  >
-                    {i + 1}) {u.Username} {isCurrent ? "(You)" : ""} -{" "}
-                    {u.CurrentPoints ?? 0}
-                  </Text>
-                </View>
-              );
-            })}
-          </ScrollView>
+          <Leaderboard users={displayedUsers} currentUser={currentUser} />
         </View>
 
         <View style={styles.toggleCard}>
