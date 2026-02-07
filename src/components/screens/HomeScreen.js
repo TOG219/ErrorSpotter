@@ -1,8 +1,16 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  Alert,
+} from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import users from "../../data/users";
 import { determineRank } from "../../data/rank";
+import challenges from "../../data/challenge";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -11,6 +19,26 @@ const HomeScreen = ({ navigation }) => {
   if (!user) return null;
   // State -------------------------------
   // Handlers ----------------------------
+  const selectDifficulty = (difficulty) => {
+    const found =
+      challenges && challenges.length
+        ? challenges.filter(
+            (c) =>
+              (c.Difficulty || "").toLowerCase() === difficulty.toLowerCase(),
+          )
+        : [];
+
+    if (!found || found.length === 0) {
+      Alert.alert(`No code challenge of ${difficulty} difficulty was found!`);
+      return;
+    }
+
+    // If challenges exist for the difficulty, pick one at random and
+    // navigate to ChallengeScreen passing it as a route param.
+    const selected = found[Math.floor(Math.random() * found.length)];
+    navigation.navigate("ChallengeScreen", { challenge: selected });
+  };
+
   // View --------------------------------
 
   return (
@@ -18,13 +46,22 @@ const HomeScreen = ({ navigation }) => {
       <TopNavigationBar navigation={navigation} />
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.difficultyWrap}>
-          <Pressable style={styles.diffButton} onPress={() => {}}>
+          <Pressable
+            style={styles.diffButton}
+            onPress={() => selectDifficulty("Easy")}
+          >
             <Text style={styles.diffText}>Easy (Beginner)</Text>
           </Pressable>
-          <Pressable style={styles.diffButton} onPress={() => {}}>
+          <Pressable
+            style={styles.diffButton}
+            onPress={() => selectDifficulty("Medium")}
+          >
             <Text style={styles.diffText}>Medium</Text>
           </Pressable>
-          <Pressable style={styles.diffButton} onPress={() => {}}>
+          <Pressable
+            style={styles.diffButton}
+            onPress={() => selectDifficulty("Hard")}
+          >
             <Text style={styles.diffText}>Hard</Text>
           </Pressable>
         </View>
