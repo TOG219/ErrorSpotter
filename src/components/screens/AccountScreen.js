@@ -11,6 +11,7 @@ import users from "../../data/users";
 import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
+import theme from "../../styles/theme";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
   },
   profileCard: {
     width: 300,
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     padding: 14,
     marginTop: 18,
     borderRadius: 6,
@@ -138,14 +139,14 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   editButton: {
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     paddingVertical: 8,
     paddingHorizontal: 20,
     borderRadius: 6,
   },
   editButtonText: {
-    color: "#ffffff",
-    fontSize: 16,
+    color: theme.colors.white,
+    fontSize: theme.fonts.md,
     fontWeight: "600",
   },
 });

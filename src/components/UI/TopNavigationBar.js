@@ -2,6 +2,7 @@ import React from "react";
 import { Image, StyleSheet, Text, View, Pressable } from "react-native";
 import users from "../../data/users";
 import LevelProgressBar from "./LevelProgressBar";
+import theme from "../../styles/theme";
 
 const TopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
@@ -54,10 +55,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     padding: 12,
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
   },
   streakBox: {
-    backgroundColor: "#bfbfbf",
+    backgroundColor: theme.colors.secondary,
     paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 6,
@@ -72,13 +73,13 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
   },
   levelLabel: {
-    color: "#fff",
-    fontSize: 18,
+    color: theme.colors.white,
+    fontSize: theme.fonts.lg,
     marginBottom: 8,
   },
   progressTrack: {
     height: 18,
-    backgroundColor: "#bfbfbf",
+    backgroundColor: theme.colors.secondary,
     borderRadius: 6,
     overflow: "hidden",
     flexDirection: "row",
@@ -90,28 +91,28 @@ const styles = StyleSheet.create({
     backgroundColor: "#e6e6e6",
   },
   avatarWrap: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: theme.sizes.avatarSize,
+    height: theme.sizes.avatarSize,
+    borderRadius: theme.sizes.avatarSize / 2,
     alignItems: "center",
     justifyContent: "center",
   },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: theme.sizes.avatarSize,
+    height: theme.sizes.avatarSize,
+    borderRadius: theme.sizes.avatarSize / 2,
   },
   avatarPlaceholder: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: "#ffffff",
+    width: theme.sizes.avatarSize,
+    height: theme.sizes.avatarSize,
+    borderRadius: theme.sizes.avatarSize / 2,
+    backgroundColor: theme.colors.white,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarInitial: {
     fontSize: 20,
-    color: "#000",
+    color: theme.colors.black,
     fontWeight: "700",
   },
 });

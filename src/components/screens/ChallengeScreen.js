@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import challenges from "../../data/challenge";
+import theme from "../../styles/theme";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -45,9 +46,9 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   timerWrap: {
-    width: 320,
-    height: 56,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.cardWidth,
+    height: theme.sizes.timerHeight,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
@@ -59,9 +60,9 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   codeWrap: {
-    width: 320,
-    minHeight: 260,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.cardWidth,
+    minHeight: theme.sizes.diffHeight,
+    backgroundColor: theme.colors.primary,
     padding: 12,
     borderRadius: 6,
     marginBottom: 20,
@@ -73,16 +74,16 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   submitButton: {
-    width: 280,
-    height: 64,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.buttonWidth,
+    height: theme.sizes.buttonHeight,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
   },
   submitText: {
-    color: "#fff",
-    fontSize: 20,
+    color: theme.colors.white,
+    fontSize: theme.fonts.xl,
     fontWeight: "600",
   },
 });

@@ -11,6 +11,7 @@ import TopNavigationBar from "../UI/TopNavigationBar";
 import users from "../../data/users";
 import { determineRank } from "../../data/rank";
 import challenges from "../../data/challenge";
+import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -88,50 +89,50 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
   },
   difficultyWrap: {
-    width: 320,
-    height: 260,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.cardWidth,
+    height: theme.sizes.diffHeight,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "space-around",
     paddingVertical: 12,
     borderRadius: 6,
   },
   diffButton: {
-    width: 280,
+    width: theme.sizes.buttonWidth,
     height: 56,
     backgroundColor: "transparent",
     alignItems: "center",
     justifyContent: "center",
   },
   diffText: {
-    color: "#fff",
-    fontSize: 18,
+    color: theme.colors.white,
+    fontSize: theme.fonts.lg,
   },
   leaderboardButton: {
     marginTop: 18,
-    width: 280,
-    height: 64,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.buttonWidth,
+    height: theme.sizes.buttonHeight,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
   },
   leaderboardText: {
-    color: "#fff",
-    fontSize: 20,
+    color: theme.colors.white,
+    fontSize: theme.fonts.xl,
   },
   rankWrap: {
     marginTop: 16,
-    width: 280,
-    height: 64,
-    backgroundColor: "#d3d3d3",
+    width: theme.sizes.buttonWidth,
+    height: theme.sizes.buttonHeight,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
   },
   rankText: {
-    color: "#fff",
-    fontSize: 20,
+    color: theme.colors.white,
+    fontSize: theme.fonts.xl,
   },
 });
 
