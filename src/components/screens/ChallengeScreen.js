@@ -22,7 +22,11 @@ const ChallengeScreen = ({ navigation, route }) => {
           <Text style={styles.timerText}>0:06</Text>
         </View>
 
-        <View style={styles.codeWrap}>
+        <ScrollView
+          style={styles.codeWrap}
+          contentContainerStyle={styles.codeContent}
+          nestedScrollEnabled={true}
+        >
           {challenge ? (
             <Text style={styles.code} selectable>
               {challenge.Code}
@@ -30,7 +34,7 @@ const ChallengeScreen = ({ navigation, route }) => {
           ) : (
             <Text style={styles.code}>No challenge loaded</Text>
           )}
-        </View>
+        </ScrollView>
 
         <Pressable style={styles.submitButton} onPress={() => {}}>
           <Text style={styles.submitText}>Submit</Text>
@@ -61,17 +65,20 @@ const styles = StyleSheet.create({
   },
   codeWrap: {
     width: theme.sizes.cardWidth,
-    minHeight: theme.sizes.diffHeight,
+    maxHeight: theme.sizes.diffHeight,
     backgroundColor: theme.colors.primary,
-    padding: 12,
     borderRadius: 6,
     marginBottom: 20,
+  },
+  codeContent: {
+    padding: 12,
   },
   code: {
     color: "#fff",
     fontFamily: "monospace",
     fontSize: 16,
     lineHeight: 22,
+    flexWrap: "wrap",
   },
   submitButton: {
     width: theme.sizes.buttonWidth,
