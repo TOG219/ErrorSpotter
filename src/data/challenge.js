@@ -2,7 +2,7 @@ const challenge = [
   {
     ChallengeID: 1,
     Code: `public class Main {
-    public static void main(String[] args) {
+    public static void main(@string[]@ args) {
         System.out.println("Easy 1");
     }
 }`,
@@ -12,7 +12,7 @@ const challenge = [
     ChallengeID: 2,
     Code: `public class Main {
     public static void main(String[] args) {
-        System.out.println("Easy 2");
+        System.out.@print@("Easy 2");
     }
 }`,
     Difficulty: "Easy",
@@ -21,7 +21,7 @@ const challenge = [
     ChallengeID: 3,
     Code: `public class Main {
     public static void main(String[] args) {
-        System.out.println("Medium 1");
+        System.out.@printline@("Medium 1");
     }
 }`,
     Difficulty: "Medium",
@@ -29,7 +29,7 @@ const challenge = [
   {
     ChallengeID: 4,
     Code: `public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] @arguments@) {
         System.out.println("Medium 2");
     }
 }`,
@@ -39,7 +39,7 @@ const challenge = [
     ChallengeID: 5,
     Code: `public class Main {
     public static void main(String[] args) {
-        System.out.println("Hard 1");
+        @Systems@.out.println("Hard 1");
     }
 }`,
     Difficulty: "Hard",
@@ -48,7 +48,7 @@ const challenge = [
     ChallengeID: 6,
     Code: `public class Main {
     public static void main(String[] args) {
-        System.out.println("Hard 2");
+        System.@in@.println("Hard 2");
     }
 }`,
     Difficulty: "Hard",

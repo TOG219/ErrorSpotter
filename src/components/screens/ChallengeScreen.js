@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
@@ -7,7 +8,24 @@ import theme from "../../styles/theme";
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   // State -------------------------------
+  const [selectedToken, setSelectedToken] = useState(null);
   // Handlers ----------------------------
+  const handleTokenPress = (idx) => {
+    setSelectedToken((prev) => (prev === idx ? null : idx));
+  };
+
+  const tokenize = (code) => {
+    // Match either @...@ tokens, whitespace, or other word sequences
+    const regex = /(@[^@]+@)|(\s+)|([^\s@]+)/g;
+    const tokens = [];
+    let match;
+    while ((match = regex.exec(code)) !== null) {
+      if (match[1]) tokens.push({ type: "error", text: match[1].slice(1, -1) });
+      else if (match[2]) tokens.push({ type: "space", text: match[2] });
+      else if (match[3]) tokens.push({ type: "word", text: match[3] });
+    }
+    return tokens;
+  };
   // View --------------------------------
   const challenge =
     (route && route.params && route.params.challenge) ||
@@ -28,8 +46,26 @@ const ChallengeScreen = ({ navigation, route }) => {
           nestedScrollEnabled={true}
         >
           {challenge ? (
-            <Text style={styles.code} selectable>
-              {challenge.Code}
+            <Text style={styles.code}>
+              {tokenize(challenge.Code).map((t, i) => {
+                if (t.type === "space") return <Text key={i}>{t.text}</Text>;
+
+                const isSelected = selectedToken === i;
+
+                return (
+                  <Text
+                    key={i}
+                    onPress={() => handleTokenPress(i)}
+                    style={[
+                      styles.word,
+                      t.type === "error" ? styles.errorWord : null,
+                      isSelected ? styles.selectedWord : null,
+                    ]}
+                  >
+                    {t.text}
+                  </Text>
+                );
+              })}
             </Text>
           ) : (
             <Text style={styles.code}>No challenge loaded</Text>
@@ -80,6 +116,14 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     flexWrap: "wrap",
   },
+  word: {
+    color: "#fff",
+  },
+  selectedWord: {
+    backgroundColor: "#ffd54f",
+    color: "#000",
+  },
+  errorWord: {},
   submitButton: {
     width: theme.sizes.buttonWidth,
     height: theme.sizes.buttonHeight,
