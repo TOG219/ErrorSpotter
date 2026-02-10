@@ -1,5 +1,12 @@
-import React, { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  Alert,
+} from "react-native";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import challenges from "../../data/challenge";
@@ -9,6 +16,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
+  const [secondsLeft, setSecondsLeft] = useState(60); // 1 minute timer in secs, TODO make the length based on difficulty
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
@@ -31,13 +39,31 @@ const ChallengeScreen = ({ navigation, route }) => {
     (route && route.params && route.params.challenge) ||
     (challenges && challenges.length ? challenges[0] : null);
 
+  const formatTime = (secs) =>
+    `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+
+  useEffect(() => {
+    let id = setInterval(() => {
+      setSecondsLeft((s) => {
+        if (s <= 1) {
+          clearInterval(id);
+          Alert.alert("Out of time!");
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
 
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.timerWrap}>
-          <Text style={styles.timerText}>0:06</Text>
+          <Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>
         </View>
 
         <ScrollView
