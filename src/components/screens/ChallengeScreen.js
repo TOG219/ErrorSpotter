@@ -16,6 +16,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
+  const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60); // 1 minute timer in secs, TODO make the length based on difficulty
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
@@ -34,7 +35,14 @@ const ChallengeScreen = ({ navigation, route }) => {
       navigation.navigate("AwardScreen");
     } else {
       setSelectedToken(null);
-      Alert.alert("Wrong Answer");
+      const newLives = lives - 1;
+      setLives(newLives);
+      if (newLives < 0) {
+        Alert.alert("Out of lives");
+        navigation.navigate("HomeScreen");
+      } else {
+        Alert.alert("Wrong Answer");
+      }
     }
   };
 
@@ -80,6 +88,7 @@ const ChallengeScreen = ({ navigation, route }) => {
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.timerWrap}>
           <Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>
+          <Text style={styles.livesText}>Lives: {lives}</Text>
         </View>
 
         <ScrollView
@@ -139,6 +148,11 @@ const styles = StyleSheet.create({
   timerText: {
     color: "#fff",
     fontSize: 22,
+    fontWeight: "600",
+  },
+  livesText: {
+    color: "#fff",
+    fontSize: 18,
     fontWeight: "600",
   },
   codeWrap: {
