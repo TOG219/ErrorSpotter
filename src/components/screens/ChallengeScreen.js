@@ -22,6 +22,15 @@ const ChallengeScreen = ({ navigation, route }) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
   };
 
+  const handleSubmit = () => {
+    if (selectedToken === null) {
+      Alert.alert("Please find the error!");
+      return;
+    }
+
+    navigation.navigate("AwardScreen");
+  };
+
   const tokenize = (code) => {
     // Match either @...@ tokens, whitespace, or other word sequences
     const regex = /(@[^@]+@)|(\s+)|([^\s@]+)/g;
@@ -98,7 +107,7 @@ const ChallengeScreen = ({ navigation, route }) => {
           )}
         </ScrollView>
 
-        <Pressable style={styles.submitButton} onPress={() => {}}>
+        <Pressable style={styles.submitButton} onPress={handleSubmit}>
           <Text style={styles.submitText}>Submit</Text>
         </Pressable>
       </ScrollView>
