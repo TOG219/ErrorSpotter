@@ -10,6 +10,8 @@ import {
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import challenges from "../../data/challenge";
+import users from "../../data/users";
+import pointsByDifficulty from "../../data/points";
 import theme from "../../styles/theme";
 
 const ChallengeScreen = ({ navigation, route }) => {
@@ -32,7 +34,15 @@ const ChallengeScreen = ({ navigation, route }) => {
     const token = tokens[selectedToken];
 
     if (token && token.type === "error") {
-      navigation.navigate("AwardScreen");
+      // reward points based on challenge difficulty
+      const difficulty = (challenge && challenge.Difficulty) || "Medium";
+      const ADD_POINTS =
+        pointsByDifficulty[difficulty] ?? pointsByDifficulty["Medium"];
+      if (users && users.length) {
+        users[0].CurrentPoints = (users[0].CurrentPoints || 0) + ADD_POINTS;
+        users[0].TotalExperience = (users[0].TotalExperience || 0) + ADD_POINTS;
+      }
+      navigation.navigate("AwardScreen", { addedPoints: ADD_POINTS });
     } else {
       setSelectedToken(null);
       const newLives = lives - 1;

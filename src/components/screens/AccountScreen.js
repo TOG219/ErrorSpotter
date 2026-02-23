@@ -53,9 +53,7 @@ const AccountScreen = ({ navigation }) => {
             <Text style={styles.statRow}>
               Experience: {user.TotalExperience}
             </Text>
-            <Text style={styles.statRow}>
-              Lifetime points: {user.LifeTimePoints}
-            </Text>
+
             <Text style={styles.statRow}>
               Current points: {user.CurrentPoints}
             </Text>
@@ -63,7 +61,7 @@ const AccountScreen = ({ navigation }) => {
               Current rank: {determineRank(user.CurrentPoints)}
             </Text>
             <Text style={styles.statRow}>
-              Highest rank: {determineRank(user.LifeTimePoints)}
+              Highest rank: {determineRank(user.TotalExperience)}
             </Text>
           </View>
 

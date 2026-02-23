@@ -6,7 +6,7 @@ const users = [
     Password: "1234",
     ProfilePicture: null,
     TotalExperience: 2386,
-    LifeTimePoints: 800,
+
     CurrentPoints: 1000,
     IsOnStreak: true,
     CurrentStreak: 2,
@@ -20,7 +20,7 @@ const users = [
     Password: "5678",
     ProfilePicture: null,
     TotalExperience: 1423,
-    LifeTimePoints: 1500,
+
     CurrentPoints: 950,
     IsOnStreak: true,
     CurrentStreak: 5,
@@ -34,7 +34,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 3200,
-    LifeTimePoints: 1200,
+
     CurrentPoints: 1200,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -48,7 +48,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 2800,
-    LifeTimePoints: 900,
+
     CurrentPoints: 1100,
     IsOnStreak: true,
     CurrentStreak: 3,
@@ -62,7 +62,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 2100,
-    LifeTimePoints: 600,
+
     CurrentPoints: 1050,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -76,7 +76,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1950,
-    LifeTimePoints: 700,
+
     CurrentPoints: 980,
     IsOnStreak: true,
     CurrentStreak: 2,
@@ -90,7 +90,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1600,
-    LifeTimePoints: 400,
+
     CurrentPoints: 760,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -104,7 +104,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1450,
-    LifeTimePoints: 500,
+
     CurrentPoints: 640,
     IsOnStreak: true,
     CurrentStreak: 1,
@@ -118,7 +118,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1100,
-    LifeTimePoints: 300,
+
     CurrentPoints: 540,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -132,7 +132,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 2500,
-    LifeTimePoints: 1100,
+
     CurrentPoints: 990,
     IsOnStreak: true,
     CurrentStreak: 4,
@@ -146,7 +146,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 900,
-    LifeTimePoints: 200,
+
     CurrentPoints: 420,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -160,7 +160,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1750,
-    LifeTimePoints: 650,
+
     CurrentPoints: 720,
     IsOnStreak: true,
     CurrentStreak: 2,
@@ -174,7 +174,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1340,
-    LifeTimePoints: 480,
+
     CurrentPoints: 610,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -188,7 +188,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 3050,
-    LifeTimePoints: 1400,
+
     CurrentPoints: 1250,
     IsOnStreak: true,
     CurrentStreak: 6,
@@ -202,7 +202,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 980,
-    LifeTimePoints: 350,
+
     CurrentPoints: 470,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -216,7 +216,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 2200,
-    LifeTimePoints: 850,
+
     CurrentPoints: 880,
     IsOnStreak: true,
     CurrentStreak: 3,
@@ -230,7 +230,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1620,
-    LifeTimePoints: 520,
+
     CurrentPoints: 560,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -244,7 +244,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1180,
-    LifeTimePoints: 410,
+
     CurrentPoints: 430,
     IsOnStreak: true,
     CurrentStreak: 1,
@@ -258,7 +258,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 1420,
-    LifeTimePoints: 600,
+
     CurrentPoints: 690,
     IsOnStreak: false,
     CurrentStreak: 0,
@@ -272,7 +272,7 @@ const users = [
     Password: "pass123",
     ProfilePicture: null,
     TotalExperience: 2600,
-    LifeTimePoints: 1000,
+
     CurrentPoints: 1020,
     IsOnStreak: true,
     CurrentStreak: 4,

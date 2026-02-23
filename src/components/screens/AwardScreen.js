@@ -7,7 +7,7 @@ import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import users from "../../data/users";
 
-const AwardScreen = ({ navigation }) => {
+const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   const currentUser = users && users.length ? users[0] : null;
   // Always show global leaderboard on Award screen
@@ -15,6 +15,8 @@ const AwardScreen = ({ navigation }) => {
 
   const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
   const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
+
+  const addedPoints = route && route.params && route.params.addedPoints;
 
   return (
     <Screen>
@@ -28,7 +30,13 @@ const AwardScreen = ({ navigation }) => {
         <View style={styles.levelOuterBox}>
           <View style={styles.levelInnerBox}>
             <Text style={styles.levelInnerText}>Level {level}</Text>
-            <LevelProgressBar progress={progress} style={styles.progressBar} />
+            <View style={styles.progressRow}>
+              <LevelProgressBar
+                progress={progress}
+                style={styles.progressBar}
+              />
+              <Text style={styles.plusText}>+{addedPoints ?? 0}</Text>
+            </View>
           </View>
         </View>
       </View>
@@ -103,6 +111,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#e6e6e6",
     borderRadius: 4,
     overflow: "hidden",
+  },
+  progressRow: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  plusText: {
+    color: theme.colors.white,
+    marginLeft: 12,
+    fontSize: 16,
   },
 });
 
