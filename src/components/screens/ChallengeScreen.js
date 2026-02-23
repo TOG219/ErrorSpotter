@@ -47,7 +47,10 @@ const ChallengeScreen = ({ navigation, route }) => {
         clearInterval(timerId.current);
         timerId.current = null;
       }
-      navigation.replace("AwardScreen", { addedPoints: ADD_POINTS });
+      navigation.replace("AwardScreen", {
+        addedPoints: ADD_POINTS,
+        prevChallenge: challenge,
+      });
     } else {
       setSelectedToken(null);
       const newLives = lives - 1;

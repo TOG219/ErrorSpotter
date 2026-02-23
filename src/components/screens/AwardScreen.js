@@ -6,6 +6,7 @@ import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import users from "../../data/users";
+import challenges from "../../data/challenge";
 
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -30,6 +31,21 @@ const AwardScreen = ({ navigation, route }) => {
   }, [navigation]);
 
   const addedPoints = route && route.params && route.params.addedPoints;
+  const prevChallenge = route && route.params && route.params.prevChallenge;
+
+  const handleNextChallenge = () => {
+    const difficulty = prevChallenge?.Difficulty || "Medium";
+    const candidates = (challenges || []).filter(
+      (c) =>
+        c.Difficulty === difficulty &&
+        c.ChallengeID !== prevChallenge?.ChallengeID,
+    );
+    const pool = candidates.length ? candidates : challenges;
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    if (next) {
+      navigation.replace("ChallengeScreen", { challenge: next });
+    }
+  };
 
   return (
     <Screen>
@@ -52,6 +68,9 @@ const AwardScreen = ({ navigation, route }) => {
             </View>
           </View>
         </View>
+        <Pressable style={styles.nextButton} onPress={handleNextChallenge}>
+          <Text style={styles.nextButtonText}>Next challenge</Text>
+        </Pressable>
       </View>
     </Screen>
   );
@@ -135,6 +154,20 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     marginLeft: 12,
     fontSize: 16,
+  },
+  nextButton: {
+    width: theme.sizes.cardWidth,
+    height: 56,
+    backgroundColor: theme.colors.primary,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+    marginTop: 16,
+  },
+  nextButtonText: {
+    color: theme.colors.white,
+    fontSize: 18,
+    fontWeight: "600",
   },
 });
 
