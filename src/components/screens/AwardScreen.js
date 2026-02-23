@@ -1,5 +1,5 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import React from "react";
+import React, { useEffect } from "react";
 import Leaderboard from "../UI/Leaderboard";
 import LevelProgressBar from "../UI/LevelProgressBar";
 import Screen from "../layout/Screen";
@@ -15,6 +15,19 @@ const AwardScreen = ({ navigation, route }) => {
 
   const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
   const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("beforeRemove", (e) => {
+      // Only intercept user/back actions (avoid programmatic navigation loops)
+      const actionType = e?.data?.action?.type;
+      if (actionType !== "GO_BACK") return;
+
+      e.preventDefault();
+      navigation.replace("HomeScreen");
+    });
+
+    return unsubscribe;
+  }, [navigation]);
 
   const addedPoints = route && route.params && route.params.addedPoints;
 
