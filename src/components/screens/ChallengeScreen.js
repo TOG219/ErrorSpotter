@@ -27,8 +27,15 @@ const ChallengeScreen = ({ navigation, route }) => {
       Alert.alert("Please find the error!");
       return;
     }
+    const tokens = tokenize(challenge ? challenge.Code : "");
+    const token = tokens[selectedToken];
 
-    navigation.navigate("AwardScreen");
+    if (token && token.type === "error") {
+      navigation.navigate("AwardScreen");
+    } else {
+      setSelectedToken(null);
+      Alert.alert("Wrong Answer");
+    }
   };
 
   const tokenize = (code) => {
