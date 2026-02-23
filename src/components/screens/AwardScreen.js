@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import Leaderboard from "../UI/Leaderboard";
+import LevelProgressBar from "../UI/LevelProgressBar";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
@@ -12,6 +13,9 @@ const AwardScreen = ({ navigation }) => {
   // Always show global leaderboard on Award screen
   const displayedUsers = users;
 
+  const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
+  const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
+
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
@@ -19,6 +23,13 @@ const AwardScreen = ({ navigation }) => {
         <View style={styles.card}>
           <Text style={styles.title}>Leaderboard</Text>
           <Leaderboard users={displayedUsers} currentUser={currentUser} />
+        </View>
+
+        <View style={styles.levelOuterBox}>
+          <View style={styles.levelInnerBox}>
+            <Text style={styles.levelInnerText}>Level {level}</Text>
+            <LevelProgressBar progress={progress} style={styles.progressBar} />
+          </View>
         </View>
       </View>
     </Screen>
@@ -62,11 +73,36 @@ const styles = StyleSheet.create({
   currentItemText: {
     fontWeight: "700",
   },
-  regionLabel: {
-    color: "#fff",
-    fontSize: 22,
-    fontWeight: "700",
-    marginBottom: 8,
+  levelOuterBox: {
+    width: "100%",
+    alignItems: "center",
+    marginTop: 12,
+    paddingHorizontal: 8,
+  },
+  levelInnerBox: {
+    width: "100%",
+    backgroundColor: "#d1d1d1",
+    paddingVertical: 18,
+    paddingHorizontal: 18,
+    borderRadius: 6,
+    alignItems: "center",
+  },
+  levelInnerText: {
+    color: theme.colors.white,
+    fontSize: 18,
+    marginBottom: 10,
+    textAlign: "center",
+  },
+  progressBox: {
+    width: "100%",
+    alignItems: "center",
+  },
+  progressBar: {
+    width: 240,
+    height: 24,
+    backgroundColor: "#e6e6e6",
+    borderRadius: 4,
+    overflow: "hidden",
   },
 });
 
