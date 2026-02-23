@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Pressable,
   ScrollView,
@@ -20,6 +20,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60); // 1 minute timer in secs, TODO make the length based on difficulty
+  const timerId = useRef(null);
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
@@ -42,12 +43,20 @@ const ChallengeScreen = ({ navigation, route }) => {
         users[0].CurrentPoints = (users[0].CurrentPoints || 0) + ADD_POINTS;
         users[0].TotalExperience = (users[0].TotalExperience || 0) + ADD_POINTS;
       }
+      if (timerId.current) {
+        clearInterval(timerId.current);
+        timerId.current = null;
+      }
       navigation.navigate("AwardScreen", { addedPoints: ADD_POINTS });
     } else {
       setSelectedToken(null);
       const newLives = lives - 1;
       setLives(newLives);
       if (newLives < 0) {
+        if (timerId.current) {
+          clearInterval(timerId.current);
+          timerId.current = null;
+        }
         Alert.alert("Out of lives");
         navigation.navigate("HomeScreen");
       } else {
@@ -77,10 +86,10 @@ const ChallengeScreen = ({ navigation, route }) => {
     `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
 
   useEffect(() => {
-    let id = setInterval(() => {
+    timerId.current = setInterval(() => {
       setSecondsLeft((s) => {
         if (s <= 1) {
-          clearInterval(id);
+          if (timerId.current) clearInterval(timerId.current);
           Alert.alert("Out of time!");
           return 0;
         }
@@ -88,7 +97,9 @@ const ChallengeScreen = ({ navigation, route }) => {
       });
     }, 1000);
 
-    return () => clearInterval(id);
+    return () => {
+      if (timerId.current) clearInterval(timerId.current);
+    };
   }, []);
 
   return (

@@ -9,7 +9,7 @@ import LeaderboardScreen from "./src/components/screens/LeaderboardScreen";
 import LogInScreen from "./src/components/screens/LogInScreen";
 
 const Stack = createNativeStackNavigator();
-
+//FIX NAVIGATION HOME -> CHALLENGE -> ACCOUNT -> BACK TO CHALLENGE SHOULD NOT BE POSSIBLE
 export const App = () => {
   return (
     <NavigationContainer>
