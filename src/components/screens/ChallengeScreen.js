@@ -21,6 +21,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60); // 1 minute timer in secs, TODO make the length based on difficulty
   const timerId = useRef(null);
+  const timeExpiredRef = useRef(false);
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
@@ -93,7 +94,6 @@ const ChallengeScreen = ({ navigation, route }) => {
       setSecondsLeft((s) => {
         if (s <= 1) {
           if (timerId.current) clearInterval(timerId.current);
-          Alert.alert("Out of time!");
           return 0;
         }
         return s - 1;
@@ -104,6 +104,15 @@ const ChallengeScreen = ({ navigation, route }) => {
       if (timerId.current) clearInterval(timerId.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (secondsLeft === 0 && !timeExpiredRef.current) {
+      timeExpiredRef.current = true;
+      Alert.alert("Out of time!", "", [
+        { text: "OK", onPress: () => navigation.navigate("HomeScreen") },
+      ]);
+    }
+  }, [secondsLeft, navigation]);
 
   return (
     <Screen>
