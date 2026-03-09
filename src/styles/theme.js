@@ -28,6 +28,15 @@ const theme = {
     // result banner
     successStart: "#22C55E",
     successEnd: "#16A34A",
+    // code colors
+    codeBackground: "#1A1A2E",
+    codeHighlight: "#A3E635",
+    // leaderboard rank backgrounds (top 3)
+    rankBg1: "#FFFBEB",
+    rankBg2: "#F8F8F8",
+    rankBg3: "#FFF5F0",
+    // utility
+    blackTransparent: "rgba(0,0,0,0.06)",
   },
   sizes: {
     cardWidth: 320,

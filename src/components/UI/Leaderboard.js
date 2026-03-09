@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     borderBottomColor: theme.colors.inputBackground,
   },
   currentItem: {
-    backgroundColor: "#EEF0FF",
+    backgroundColor: theme.colors.pageBackground,
     borderRadius: 8,
     borderBottomWidth: 0,
     marginVertical: 2,

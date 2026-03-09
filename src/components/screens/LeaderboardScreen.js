@@ -5,8 +5,12 @@ import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import { useUser } from "../../context/UserContext";
 
-const RANK_ICONS = ["🥇", "🥈", "🎖️"];
-const RANK_BG = ["#FFFBEB", "#F8F8F8", "#FFF5F0"];
+const RANK_ICONS = ["🥇", "🥈", "🥉"];
+const RANK_BG = [
+  theme.colors.rankBg1,
+  theme.colors.rankBg2,
+  theme.colors.rankBg3,
+];
 
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -124,7 +128,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.white,
     borderRadius: 16,
     padding: 16,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 10,
@@ -159,7 +163,7 @@ const styles = StyleSheet.create({
   },
   toggleBtnActive: {
     backgroundColor: theme.colors.white,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
@@ -182,7 +186,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   currentRow: {
-    backgroundColor: "#EEF0FF",
+    backgroundColor: theme.colors.pageBackground,
   },
   rankIcon: {
     width: 36,

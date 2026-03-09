@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 16,
     marginBottom: 20,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 10,
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
   },
   codeBlock: {
-    backgroundColor: "#1A1A2E",
+    backgroundColor: theme.colors.codeBackground,
     borderRadius: 10,
     maxHeight: 260,
   },
@@ -250,14 +250,14 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   code: {
-    color: "#A3E635",
+    color: theme.colors.codeHighlight,
     fontFamily: "monospace",
     fontSize: 14,
     lineHeight: 22,
     flexWrap: "wrap",
   },
   word: {
-    color: "#A3E635",
+    color: theme.colors.codeHighlight,
   },
   selectedWord: {
     backgroundColor: theme.colors.highlight,

@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.pageBackground,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 24,
+    shadowColor: theme.colors.black,
   },
   logoWrap: {
     marginBottom: 20,
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.cardBackground,
     borderRadius: 20,
     padding: 24,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 12,

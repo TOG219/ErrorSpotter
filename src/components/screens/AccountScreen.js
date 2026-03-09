@@ -74,7 +74,7 @@ const AccountScreen = ({ navigation }) => {
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statLabel}>Lifetime points</Text>
-            <Text style={[styles.statValue, { color: "#8B5CF6" }]}>
+            <Text style={[styles.statValue, { color: theme.colors.brand }]}>
               {user.CurrentPoints}
             </Text>
           </View>
@@ -97,7 +97,12 @@ const AccountScreen = ({ navigation }) => {
         {/* Highest rank */}
         <View style={styles.highestRankCard}>
           <Text style={styles.statLabel}>Highest rank</Text>
-          <Text style={[styles.statValue, { color: "#3B82F6" }]}>
+          <Text
+            style={[
+              styles.statValue,
+              { color: theme.colors.brandGradientStart },
+            ]}
+          >
             {highestRank}
           </Text>
         </View>
@@ -132,7 +137,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 80,
     padding: 4,
-    backgroundColor: "#DDD6FE",
+    backgroundColor: theme.colors.brandGradientStart,
   },
   avatarCircle: {
     width: 100,
@@ -189,7 +194,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.white,
     borderRadius: 14,
     padding: 16,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
@@ -201,7 +206,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 16,
     marginBottom: 20,
-    shadowColor: "#000",
+    shadowColor: theme.colors.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
