@@ -130,6 +130,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.07,
     shadowRadius: 10,
     elevation: 3,
+    overflow: "hidden",
   },
   cardHeader: {
     flexDirection: "row",
