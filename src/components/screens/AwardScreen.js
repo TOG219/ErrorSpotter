@@ -11,8 +11,6 @@ import challenges from "../../data/challenge";
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   const { users: displayedUsers, currentUser } = useUser();
-  const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
-  const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("beforeRemove", (e) => {
