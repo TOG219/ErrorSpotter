@@ -2,15 +2,9 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import React, { useState, useMemo } from "react";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
+import Leaderboard from "../UI/Leaderboard";
 import theme from "../../styles/theme";
 import { useUser } from "../../context/UserContext";
-
-const RANK_ICONS = ["🥇", "🥈", "🥉"];
-const RANK_BG = [
-  theme.colors.rankBg1,
-  theme.colors.rankBg2,
-  theme.colors.rankBg3,
-];
 
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -21,14 +15,7 @@ const LeaderboardScreen = ({ navigation }) => {
   // Handlers ----------------------------
   const currentRegion = currentUser?.Region;
 
-  const displayedUsers = useMemo(() => {
-    const sorted = [...(users || [])].sort(
-      (a, b) => (b.CurrentPoints || 0) - (a.CurrentPoints || 0),
-    );
-    if (filter === "Global") return sorted;
-    if (!currentRegion) return sorted;
-    return sorted.filter((u) => u.Region === currentRegion);
-  }, [users, filter, currentRegion]);
+  // delegate sorting/filtering/rendering to the shared `Leaderboard` component
 
   // View --------------------------------
   return (
@@ -79,40 +66,12 @@ const LeaderboardScreen = ({ navigation }) => {
             </Pressable>
           </View>
 
-          {/* Rows */}
-          {displayedUsers.map((u, i) => {
-            const isCurrent = currentUser && u.UserID === currentUser.UserID;
-            const isTop3 = i < 3;
-            return (
-              <View
-                key={u.UserID ?? i}
-                style={[
-                  styles.row,
-                  isTop3 && { backgroundColor: RANK_BG[i] },
-                  isCurrent && styles.currentRow,
-                ]}
-              >
-                {isTop3 ? (
-                  <Text style={styles.rankIcon}>{RANK_ICONS[i]}</Text>
-                ) : (
-                  <Text style={styles.rankNumber}>{i + 1}</Text>
-                )}
-                <Text style={[styles.rowName, isCurrent && styles.currentText]}>
-                  {u.Username}
-                </Text>
-                {isCurrent && (
-                  <View style={styles.youBadge}>
-                    <Text style={styles.youBadgeText}>You</Text>
-                  </View>
-                )}
-                <Text
-                  style={[styles.rowPoints, isCurrent && styles.currentText]}
-                >
-                  {u.CurrentPoints ?? 0}
-                </Text>
-              </View>
-            );
-          })}
+          {/* Shared Leaderboard component */}
+          <Leaderboard
+            users={users}
+            currentUser={currentUser}
+            filter={filter}
+          />
         </View>
       </ScrollView>
     </Screen>

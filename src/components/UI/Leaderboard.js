@@ -9,12 +9,21 @@ const RANK_BG = [
   theme.colors.rankBg3,
 ];
 
-const Leaderboard = ({ users = [], currentUser = null }) => {
+const Leaderboard = ({
+  users = [],
+  currentUser = null,
+  filter = "Global",
+  region = null,
+}) => {
+  const currentRegion = region ?? currentUser?.Region;
   const displayed = useMemo(() => {
-    return [...users].sort(
+    const sorted = [...users].sort(
       (a, b) => (b.CurrentPoints || 0) - (a.CurrentPoints || 0),
     );
-  }, [users]);
+    if (filter === "Global") return sorted;
+    if (!currentRegion) return sorted;
+    return sorted.filter((u) => u.Region === currentRegion);
+  }, [users, filter, currentRegion]);
 
   return (
     <View style={styles.container}>
