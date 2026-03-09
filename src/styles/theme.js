@@ -8,6 +8,26 @@ const theme = {
     light: "#e6e6e6",
     muted: "#d1d1d1",
     highlight: "#ffd54f",
+    // brand / new design system
+    brand: "#7C3AED", // primary purple
+    brandGradientStart: "#7C3AED",
+    brandGradientEnd: "#9333EA",
+    pageBackground: "#EEF1F6", // global screen background
+    cardBackground: "#FFFFFF",
+    inputBackground: "#F3F4F6",
+    textPrimary: "#111827",
+    textMuted: "#6B7280",
+    navBackground: "#111827", // dark nav bar
+    // difficulty button gradients
+    easyStart: "#22C55E",
+    easyEnd: "#16A34A",
+    mediumStart: "#FB923C",
+    mediumEnd: "#F59E0B",
+    hardStart: "#F43F5E",
+    hardEnd: "#EC4899",
+    // result banner
+    successStart: "#22C55E",
+    successEnd: "#16A34A",
   },
   sizes: {
     cardWidth: 320,

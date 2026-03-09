@@ -7,6 +7,7 @@ import {
   View,
   Alert,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import challenges from "../../data/challenge";
@@ -19,7 +20,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
-  const [secondsLeft, setSecondsLeft] = useState(60); // 1 minute timer in secs, TODO make the length based on difficulty
+  const [secondsLeft, setSecondsLeft] = useState(60);
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
   // Handlers ----------------------------
@@ -36,7 +37,6 @@ const ChallengeScreen = ({ navigation, route }) => {
     const token = tokens[selectedToken];
 
     if (token && token.type === "error") {
-      // reward points based on challenge difficulty
       const difficulty = (challenge && challenge.Difficulty) || "Medium";
       const ADD_POINTS =
         pointsByDifficulty[difficulty] ?? pointsByDifficulty["Medium"];
@@ -70,7 +70,6 @@ const ChallengeScreen = ({ navigation, route }) => {
   };
 
   const tokenize = (code) => {
-    // Match either @...@ tokens, whitespace, or other word sequences
     const regex = /(@[^@]+@)|(\s+)|([^\s@]+)/g;
     const tokens = [];
     let match;
@@ -81,6 +80,7 @@ const ChallengeScreen = ({ navigation, route }) => {
     }
     return tokens;
   };
+
   // View --------------------------------
   const challenge =
     (route && route.params && route.params.challenge) ||
@@ -119,45 +119,71 @@ const ChallengeScreen = ({ navigation, route }) => {
       <TopNavigationBar navigation={navigation} />
 
       <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.timerWrap}>
-          <Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>
-          <Text style={styles.livesText}>Lives: {lives}</Text>
+        {/* Timer bar */}
+        <LinearGradient
+          colors={[
+            theme.colors.brandGradientStart,
+            theme.colors.brandGradientEnd,
+          ]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.timerBar}
+        >
+          <Text style={styles.timerText}>⏱ {formatTime(secondsLeft)}</Text>
+          <Text style={styles.livesText}>❤️ {lives}</Text>
+        </LinearGradient>
+
+        {/* Code card */}
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardHeaderIcon}>{"<>"}</Text>
+            <Text style={styles.cardHeaderTitle}>Find the Error</Text>
+          </View>
+
+          <ScrollView
+            style={styles.codeBlock}
+            contentContainerStyle={styles.codeContent}
+            nestedScrollEnabled={true}
+          >
+            {challenge ? (
+              <Text style={styles.code}>
+                {tokenize(challenge.Code).map((t, i) => {
+                  if (t.type === "space") return <Text key={i}>{t.text}</Text>;
+                  const isSelected = selectedToken === i;
+                  return (
+                    <Text
+                      key={i}
+                      onPress={() => handleTokenPress(i)}
+                      style={[
+                        styles.word,
+                        t.type === "error" ? styles.errorWord : null,
+                        isSelected ? styles.selectedWord : null,
+                      ]}
+                    >
+                      {t.text}
+                    </Text>
+                  );
+                })}
+              </Text>
+            ) : (
+              <Text style={styles.code}>No challenge loaded</Text>
+            )}
+          </ScrollView>
         </View>
 
-        <ScrollView
-          style={styles.codeWrap}
-          contentContainerStyle={styles.codeContent}
-          nestedScrollEnabled={true}
-        >
-          {challenge ? (
-            <Text style={styles.code}>
-              {tokenize(challenge.Code).map((t, i) => {
-                if (t.type === "space") return <Text key={i}>{t.text}</Text>;
-
-                const isSelected = selectedToken === i;
-
-                return (
-                  <Text
-                    key={i}
-                    onPress={() => handleTokenPress(i)}
-                    style={[
-                      styles.word,
-                      t.type === "error" ? styles.errorWord : null,
-                      isSelected ? styles.selectedWord : null,
-                    ]}
-                  >
-                    {t.text}
-                  </Text>
-                );
-              })}
-            </Text>
-          ) : (
-            <Text style={styles.code}>No challenge loaded</Text>
-          )}
-        </ScrollView>
-
-        <Pressable style={styles.submitButton} onPress={handleSubmit}>
-          <Text style={styles.submitText}>Submit</Text>
+        {/* Submit button */}
+        <Pressable onPress={handleSubmit}>
+          <LinearGradient
+            colors={[
+              theme.colors.brandGradientStart,
+              theme.colors.brandGradientEnd,
+            ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.submitButton}
+          >
+            <Text style={styles.submitText}>Submit Answer</Text>
+          </LinearGradient>
         </Pressable>
       </ScrollView>
     </Screen>
@@ -166,65 +192,90 @@ const ChallengeScreen = ({ navigation, route }) => {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
+    paddingHorizontal: 16,
     paddingVertical: 20,
+    alignItems: "stretch",
   },
-  timerWrap: {
-    width: theme.sizes.cardWidth,
-    height: theme.sizes.timerHeight,
-    backgroundColor: theme.colors.primary,
+  timerBar: {
+    height: 72,
+    borderRadius: 16,
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 6,
     marginBottom: 16,
+    gap: 16,
   },
   timerText: {
     color: theme.colors.white,
-    fontSize: 22,
-    fontWeight: "600",
+    fontSize: 28,
+    fontWeight: "700",
   },
   livesText: {
     color: theme.colors.white,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "600",
   },
-  codeWrap: {
-    width: theme.sizes.cardWidth,
-    maxHeight: theme.sizes.diffHeight,
-    backgroundColor: theme.colors.primary,
-    borderRadius: 6,
+  card: {
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 16,
     marginBottom: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  cardHeaderIcon: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: theme.colors.brand,
+    marginRight: 8,
+  },
+  cardHeaderTitle: {
+    fontSize: theme.fonts.lg,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+  },
+  codeBlock: {
+    backgroundColor: "#1A1A2E",
+    borderRadius: 10,
+    maxHeight: 260,
   },
   codeContent: {
-    padding: 12,
+    padding: 14,
   },
   code: {
-    color: theme.colors.white,
+    color: "#A3E635",
     fontFamily: "monospace",
-    fontSize: 16,
+    fontSize: 14,
     lineHeight: 22,
     flexWrap: "wrap",
   },
   word: {
-    color: theme.colors.white,
+    color: "#A3E635",
   },
   selectedWord: {
     backgroundColor: theme.colors.highlight,
-    color: theme.colors.black,
+    color: theme.colors.textPrimary,
+    borderRadius: 3,
   },
   errorWord: {},
   submitButton: {
-    width: theme.sizes.buttonWidth,
-    height: theme.sizes.buttonHeight,
-    backgroundColor: theme.colors.primary,
+    height: 56,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 6,
   },
   submitText: {
     color: theme.colors.white,
-    fontSize: theme.fonts.xl,
-    fontWeight: "600",
+    fontSize: theme.fonts.lg,
+    fontWeight: "700",
   },
 });
 

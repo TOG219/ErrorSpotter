@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import React, { useEffect } from "react";
+import { LinearGradient } from "expo-linear-gradient";
 import Leaderboard from "../UI/Leaderboard";
-import LevelProgressBar from "../UI/LevelProgressBar";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
@@ -11,18 +11,14 @@ import challenges from "../../data/challenge";
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
   const currentUser = users && users.length ? users[0] : null;
-  // Always show global leaderboard on Award screen
   const displayedUsers = users;
-
   const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
   const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("beforeRemove", (e) => {
-      // Only intercept user/back actions (avoid programmatic navigation loops)
       const actionType = e?.data?.action?.type;
       if (actionType !== "GO_BACK") return;
-
       e.preventDefault();
       navigation.replace("HomeScreen");
     });
@@ -50,124 +46,116 @@ const AwardScreen = ({ navigation, route }) => {
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
+        {/* Success banner */}
+        <LinearGradient
+          colors={[theme.colors.successStart, theme.colors.successEnd]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.banner}
+        >
+          <View style={styles.bannerLeft}>
+            <Text style={styles.bannerLabel}>Challenge Complete!</Text>
+            <Text style={styles.bannerXP}>+{addedPoints ?? 0} XP</Text>
+          </View>
+          <Text style={styles.bannerIcon}>📈</Text>
+        </LinearGradient>
+
+        {/* Leaderboard card */}
         <View style={styles.card}>
-          <Text style={styles.title}>Leaderboard</Text>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardHeaderIcon}>🏆</Text>
+            <Text style={styles.cardHeaderTitle}>Leaderboard</Text>
+          </View>
           <Leaderboard users={displayedUsers} currentUser={currentUser} />
         </View>
 
-        <View style={styles.levelOuterBox}>
-          <View style={styles.levelInnerBox}>
-            <Text style={styles.levelInnerText}>Level {level}</Text>
-            <View style={styles.progressRow}>
-              <LevelProgressBar
-                progress={progress}
-                style={styles.progressBar}
-              />
-              <Text style={styles.plusText}>+{addedPoints ?? 0}</Text>
-            </View>
-          </View>
-        </View>
-        <Pressable style={styles.nextButton} onPress={handleNextChallenge}>
-          <Text style={styles.nextButtonText}>Next challenge</Text>
+        {/* Next challenge button */}
+        <Pressable onPress={handleNextChallenge}>
+          <LinearGradient
+            colors={[
+              theme.colors.brandGradientStart,
+              theme.colors.brandGradientEnd,
+            ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.nextButton}
+          >
+            <Text style={styles.nextButtonText}>Next Challenge →</Text>
+          </LinearGradient>
         </Pressable>
-      </View>
+      </ScrollView>
     </Screen>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    padding: 16,
-    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 20,
+    alignItems: "stretch",
   },
-  card: {
-    width: "100%",
-    backgroundColor: theme.colors.primary,
-    padding: 18,
-    borderRadius: 4,
-    marginBottom: 20,
-    height: 440,
-  },
-  title: {
-    fontSize: 30,
-    color: theme.colors.white,
-    marginBottom: 12,
-  },
-  list: {
-    flex: 1,
-  },
-  item: {
-    paddingVertical: 6,
-  },
-  itemText: {
-    color: theme.colors.white,
-    fontSize: 16,
-  },
-  currentItem: {
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderRadius: 3,
-    paddingHorizontal: 6,
-  },
-  currentItemText: {
-    fontWeight: "700",
-  },
-  levelOuterBox: {
-    width: "100%",
-    alignItems: "center",
-    marginTop: 12,
-    paddingHorizontal: 8,
-  },
-  levelInnerBox: {
-    width: "100%",
-    backgroundColor: theme.colors.muted,
-    paddingVertical: 18,
-    paddingHorizontal: 18,
-    borderRadius: 6,
-    alignItems: "center",
-  },
-  levelInnerText: {
-    color: theme.colors.white,
-    fontSize: 18,
-    marginBottom: 10,
-    textAlign: "center",
-  },
-  progressBox: {
-    width: "100%",
-    alignItems: "center",
-  },
-  progressBar: {
-    width: 240,
-    height: 24,
-    backgroundColor: theme.colors.light,
-    borderRadius: 4,
-    overflow: "hidden",
-  },
-  progressRow: {
-    width: "100%",
+  banner: {
+    borderRadius: 16,
+    padding: 20,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
+    marginBottom: 16,
   },
-  plusText: {
+  bannerLeft: {
+    gap: 4,
+  },
+  bannerLabel: {
     color: theme.colors.white,
-    marginLeft: 12,
-    fontSize: 16,
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    opacity: 0.9,
+  },
+  bannerXP: {
+    color: theme.colors.white,
+    fontSize: 28,
+    fontWeight: "800",
+  },
+  bannerIcon: {
+    fontSize: 36,
+  },
+  card: {
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+    maxHeight: 460,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  cardHeaderIcon: {
+    fontSize: 22,
+    marginRight: 8,
+  },
+  cardHeaderTitle: {
+    fontSize: theme.fonts.lg,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
   },
   nextButton: {
-    width: theme.sizes.cardWidth,
     height: 56,
-    backgroundColor: theme.colors.primary,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 6,
-    marginTop: 16,
   },
   nextButtonText: {
     color: theme.colors.white,
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: theme.fonts.lg,
+    fontWeight: "700",
   },
 });
 

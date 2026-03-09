@@ -1,4 +1,4 @@
-import {
+﻿import {
   Pressable,
   ScrollView,
   StyleSheet,
@@ -6,6 +6,7 @@ import {
   View,
   Image,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import users from "../../data/users";
 import { determineRank } from "../../data/rank";
@@ -18,134 +19,214 @@ const AccountScreen = ({ navigation }) => {
   const user = users && users.length ? users[0] : null;
   if (!user) return null;
   const level = Math.floor(user.TotalExperience / 100);
+  const xpForNext = (level + 1) * 100;
   const progress = (user.TotalExperience % 100) / 100;
-
-  // rank determination moved to src/data/rank.js
+  const currentRank = determineRank(user.CurrentPoints);
+  const highestRank = determineRank(user.TotalExperience);
   // State -------------------------------
   // Handlers ----------------------------
   // View --------------------------------
   return (
     <Screen>
       <AccountTopNavigationBar navigation={navigation} />
-      <View style={styles.container}>
-        <View style={styles.avatarWrap}>
-          {user.ProfilePicture ? (
-            <Image
-              source={{ uri: user.ProfilePicture }}
-              style={styles.avatar}
-            />
-          ) : (
-            <View style={styles.avatarPlaceholder}>
+      <ScrollView contentContainerStyle={styles.container}>
+        {/* Avatar */}
+        <View style={styles.avatarOuter}>
+          <LinearGradient
+            colors={[
+              theme.colors.brandGradientStart,
+              theme.colors.brandGradientEnd,
+            ]}
+            style={styles.avatarCircle}
+          >
+            {user.ProfilePicture ? (
+              <Image
+                source={{ uri: user.ProfilePicture }}
+                style={styles.avatarImage}
+              />
+            ) : (
               <Text style={styles.avatarInitial}>
                 {user.Username?.charAt(0) || "U"}
               </Text>
-            </View>
-          )}
+            )}
+          </LinearGradient>
         </View>
 
-        <View style={styles.profileCard}>
-          <Text style={styles.cardTitle}>{user.Username}</Text>
+        {/* Name */}
+        <Text style={styles.username}>{user.Username}</Text>
+
+        {/* Level + progress */}
+        <View style={styles.levelRow}>
           <Text style={styles.levelLabel}>Level {level}</Text>
+          <Text style={styles.xpLabel}>
+            {user.TotalExperience} / {xpForNext} XP
+          </Text>
+        </View>
+        <LevelProgressBar progress={progress} style={styles.progressBar} />
 
-          <LevelProgressBar progress={progress} style={{ marginBottom: 12 }} />
-
-          <View style={styles.statsList}>
-            <Text style={styles.statRow}>
-              Experience: {user.TotalExperience}
-            </Text>
-
-            <Text style={styles.statRow}>
-              Current points: {user.CurrentPoints}
-            </Text>
-            <Text style={styles.statRow}>
-              Current rank: {determineRank(user.CurrentPoints)}
-            </Text>
-            <Text style={styles.statRow}>
-              Highest rank: {determineRank(user.TotalExperience)}
+        {/* Stats grid */}
+        <View style={styles.statsGrid}>
+          <View style={styles.statCard}>
+            <Text style={styles.statLabel}>Experience</Text>
+            <Text style={[styles.statValue, { color: theme.colors.brand }]}>
+              {user.TotalExperience}
             </Text>
           </View>
-
-          <Pressable style={styles.editButton} onPress={() => {}}>
-            <Text style={styles.editButtonText}>Edit</Text>
-          </Pressable>
+          <View style={styles.statCard}>
+            <Text style={styles.statLabel}>Lifetime points</Text>
+            <Text style={[styles.statValue, { color: "#8B5CF6" }]}>
+              {user.CurrentPoints}
+            </Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statLabel}>Current points</Text>
+            <Text style={[styles.statValue, { color: theme.colors.easyStart }]}>
+              {user.CurrentPoints}
+            </Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statLabel}>Current rank</Text>
+            <Text
+              style={[styles.statValue, { color: theme.colors.mediumStart }]}
+            >
+              {currentRank}
+            </Text>
+          </View>
         </View>
-      </View>
+
+        {/* Highest rank */}
+        <View style={styles.highestRankCard}>
+          <Text style={styles.statLabel}>Highest rank</Text>
+          <Text style={[styles.statValue, { color: "#3B82F6" }]}>
+            {highestRank}
+          </Text>
+        </View>
+
+        {/* Edit profile button */}
+        <Pressable>
+          <LinearGradient
+            colors={[
+              theme.colors.brandGradientStart,
+              theme.colors.brandGradientEnd,
+            ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.editButton}
+          >
+            <Text style={styles.editButtonText}>✏️ Edit Profile</Text>
+          </LinearGradient>
+        </Pressable>
+      </ScrollView>
     </Screen>
   );
 };
 
 const styles = StyleSheet.create({
-  avatarWrap: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 15,
-    borderColor: theme.colors.primary,
-  },
   container: {
-    flex: 1,
+    paddingHorizontal: 20,
+    paddingBottom: 30,
     alignItems: "center",
-    paddingTop: 20,
   },
-  avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    resizeMode: "cover",
+  avatarOuter: {
+    marginTop: 8,
+    marginBottom: 16,
+    borderRadius: 80,
+    padding: 4,
+    backgroundColor: "#DDD6FE",
   },
-  avatarPlaceholder: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: theme.colors.white,
+  avatarCircle: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
     alignItems: "center",
     justifyContent: "center",
+  },
+  avatarImage: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
   },
   avatarInitial: {
     fontSize: 40,
-    color: theme.colors.black,
-    fontWeight: "600",
-  },
-  profileCard: {
-    width: 300,
-    backgroundColor: theme.colors.primary,
-    padding: 14,
-    marginTop: 18,
-    borderRadius: 6,
-    alignItems: "center",
-  },
-  cardTitle: {
-    fontSize: 20,
     color: theme.colors.white,
-    marginBottom: 6,
+    fontWeight: "700",
   },
-  levelLabel: {
-    color: theme.colors.white,
-    fontSize: 16,
+  username: {
+    fontSize: 22,
+    fontWeight: "800",
+    color: theme.colors.textPrimary,
+    marginBottom: 16,
+  },
+  levelRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
     marginBottom: 8,
   },
-
-  statsList: {
+  levelLabel: {
+    fontSize: theme.fonts.sm,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+  },
+  xpLabel: {
+    fontSize: theme.fonts.sm,
+    color: theme.colors.textMuted,
+  },
+  progressBar: {
+    width: "100%",
+    marginBottom: 20,
+  },
+  statsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
     width: "100%",
     marginBottom: 12,
   },
-  statRow: {
-    color: theme.colors.white,
-    fontSize: 14,
+  statCard: {
+    flex: 1,
+    minWidth: "45%",
+    backgroundColor: theme.colors.white,
+    borderRadius: 14,
+    padding: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  highestRankCard: {
+    width: "100%",
+    backgroundColor: theme.colors.white,
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  statLabel: {
+    fontSize: theme.fonts.xs,
+    color: theme.colors.textMuted,
     marginBottom: 6,
   },
+  statValue: {
+    fontSize: 22,
+    fontWeight: "700",
+  },
   editButton: {
-    backgroundColor: theme.colors.primary,
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    borderRadius: 6,
+    width: 280,
+    height: 52,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
   },
   editButtonText: {
     color: theme.colors.white,
     fontSize: theme.fonts.md,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 });
 

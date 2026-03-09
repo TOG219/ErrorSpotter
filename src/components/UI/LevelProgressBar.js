@@ -14,18 +14,18 @@ const LevelProgressBar = ({ progress = 0, style }) => {
 
 const styles = StyleSheet.create({
   track: {
-    height: 18,
+    height: 10,
     width: "100%",
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.muted,
     borderRadius: 6,
     overflow: "hidden",
     flexDirection: "row",
   },
   fill: {
-    backgroundColor: theme.colors.dark,
+    backgroundColor: theme.colors.textPrimary,
   },
   empty: {
-    backgroundColor: theme.colors.light,
+    backgroundColor: theme.colors.muted,
   },
 });
 

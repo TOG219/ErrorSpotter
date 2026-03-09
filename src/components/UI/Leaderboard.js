@@ -19,10 +19,16 @@ const Leaderboard = ({ users = [], currentUser = null }) => {
               key={u.UserID ?? i}
               style={[styles.item, isCurrent && styles.currentItem]}
             >
+              <Text style={[styles.rank, isCurrent && styles.currentRankText]}>
+                {i + 1}
+              </Text>
+              <Text style={[styles.name, isCurrent && styles.currentNameText]}>
+                {u.Username}
+                {isCurrent ? <Text style={styles.youBadge}> You</Text> : null}
+              </Text>
               <Text
-                style={[styles.itemText, isCurrent && styles.currentItemText]}
+                style={[styles.points, isCurrent && styles.currentNameText]}
               >
-                {i + 1}) {u.Username} {isCurrent ? "(You)" : ""} -{" "}
                 {u.CurrentPoints ?? 0}
               </Text>
             </View>
@@ -41,19 +47,47 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   item: {
-    paddingVertical: 6,
-  },
-  itemText: {
-    color: theme.colors.white,
-    fontSize: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.inputBackground,
   },
   currentItem: {
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderRadius: 3,
-    paddingHorizontal: 6,
+    backgroundColor: "#EEF0FF",
+    borderRadius: 8,
+    borderBottomWidth: 0,
+    marginVertical: 2,
   },
-  currentItemText: {
+  rank: {
+    width: 28,
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    color: theme.colors.textMuted,
+  },
+  name: {
+    flex: 1,
+    fontSize: theme.fonts.sm,
+    fontWeight: "500",
+    color: theme.colors.textPrimary,
+  },
+  points: {
+    fontSize: theme.fonts.sm,
     fontWeight: "700",
+    color: theme.colors.textPrimary,
+  },
+  currentRankText: {
+    color: theme.colors.brand,
+  },
+  currentNameText: {
+    color: theme.colors.brand,
+    fontWeight: "700",
+  },
+  youBadge: {
+    color: theme.colors.textMuted,
+    fontWeight: "400",
+    fontSize: theme.fonts.xs,
   },
 });
 

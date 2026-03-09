@@ -18,9 +18,8 @@ const Screen = ({ children }) => {
 
 const styles = StyleSheet.create({
   screen: {
-    padding: 15,
     flex: 1,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.pageBackground,
   },
 });
 

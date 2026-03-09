@@ -1,10 +1,12 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import React, { useState, useMemo } from "react";
-import Leaderboard from "../UI/Leaderboard";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import users from "../../data/users";
+
+const RANK_ICONS = ["🥇", "🥈", "🎖️"];
+const RANK_BG = ["#FFFBEB", "#F8F8F8", "#FFF5F0"];
 
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -13,136 +15,212 @@ const LeaderboardScreen = ({ navigation }) => {
   const [filter, setFilter] = useState("Global");
 
   // Handlers ----------------------------
-  const setGlobal = () => setFilter("Global");
-  const setRegional = () => setFilter("Regional");
-
-  // View --------------------------------
   const currentRegion = currentUser?.Region;
 
   const displayedUsers = useMemo(() => {
-    if (filter === "Global") return users;
-    if (!currentRegion) return users;
-    return users.filter((u) => u.Region === currentRegion);
+    const sorted = [...users].sort(
+      (a, b) => (b.CurrentPoints || 0) - (a.CurrentPoints || 0),
+    );
+    if (filter === "Global") return sorted;
+    if (!currentRegion) return sorted;
+    return sorted.filter((u) => u.Region === currentRegion);
   }, [filter, currentRegion]);
 
+  // View --------------------------------
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
+        {/* Card */}
         <View style={styles.card}>
-          <Text style={styles.title}>Leaderboard</Text>
-          {filter === "Regional" && currentRegion ? (
-            <Text style={styles.regionLabel}>{currentRegion}</Text>
-          ) : null}
-          <Leaderboard users={displayedUsers} currentUser={currentUser} />
-        </View>
+          {/* Header */}
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardHeaderIcon}>🏆</Text>
+            <Text style={styles.cardHeaderTitle}>Leaderboard</Text>
+          </View>
 
-        <View style={styles.toggleCard}>
-          <Pressable
-            onPress={setGlobal}
-            style={[
-              styles.toggleButton,
-              filter === "Global" && styles.toggleActive,
-            ]}
-          >
-            <Text
+          {/* Toggle */}
+          <View style={styles.toggleRow}>
+            <Pressable
               style={[
-                styles.toggleText,
-                filter === "Global" && styles.toggleTextActive,
+                styles.toggleBtn,
+                filter === "Global" && styles.toggleBtnActive,
               ]}
+              onPress={() => setFilter("Global")}
             >
-              Global
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={setRegional}
-            style={[
-              styles.toggleButton,
-              filter === "Regional" && styles.toggleActive,
-            ]}
-          >
-            <Text
+              <Text
+                style={[
+                  styles.toggleText,
+                  filter === "Global" && styles.toggleTextActive,
+                ]}
+              >
+                Global
+              </Text>
+            </Pressable>
+            <Pressable
               style={[
-                styles.toggleText,
-                filter === "Regional" && styles.toggleTextActive,
+                styles.toggleBtn,
+                filter === "Regional" && styles.toggleBtnActive,
               ]}
+              onPress={() => setFilter("Regional")}
             >
-              Regional
-            </Text>
-          </Pressable>
+              <Text
+                style={[
+                  styles.toggleText,
+                  filter === "Regional" && styles.toggleTextActive,
+                ]}
+              >
+                Regional
+              </Text>
+            </Pressable>
+          </View>
+
+          {/* Rows */}
+          {displayedUsers.map((u, i) => {
+            const isCurrent = currentUser && u.UserID === currentUser.UserID;
+            const isTop3 = i < 3;
+            return (
+              <View
+                key={u.UserID ?? i}
+                style={[
+                  styles.row,
+                  isTop3 && { backgroundColor: RANK_BG[i] },
+                  isCurrent && styles.currentRow,
+                ]}
+              >
+                {isTop3 ? (
+                  <Text style={styles.rankIcon}>{RANK_ICONS[i]}</Text>
+                ) : (
+                  <Text style={styles.rankNumber}>{i + 1}</Text>
+                )}
+                <Text style={[styles.rowName, isCurrent && styles.currentText]}>
+                  {u.Username}
+                </Text>
+                {isCurrent && (
+                  <View style={styles.youBadge}>
+                    <Text style={styles.youBadgeText}>You</Text>
+                  </View>
+                )}
+                <Text
+                  style={[styles.rowPoints, isCurrent && styles.currentText]}
+                >
+                  {u.CurrentPoints ?? 0}
+                </Text>
+              </View>
+            );
+          })}
         </View>
-      </View>
+      </ScrollView>
     </Screen>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    padding: 16,
-    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 20,
   },
   card: {
-    width: "100%",
-    backgroundColor: theme.colors.primary,
-    padding: 18,
-    borderRadius: 4,
-    marginBottom: 20,
-    height: 440,
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
   },
-  title: {
-    fontSize: 30,
-    color: theme.colors.white,
-    marginBottom: 12,
-  },
-  list: {
-    flex: 1,
-  },
-  item: {
-    paddingVertical: 6,
-  },
-  itemText: {
-    color: theme.colors.white,
-    fontSize: 16,
-  },
-  currentItem: {
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderRadius: 3,
-    paddingHorizontal: 6,
-  },
-  currentItemText: {
-    fontWeight: "700",
-  },
-  regionLabel: {
-    color: theme.colors.white,
-    fontSize: 22,
-    fontWeight: "700",
-    marginBottom: 8,
-  },
-  toggleCard: {
-    width: "100%",
-    backgroundColor: theme.colors.primary,
+  cardHeader: {
     flexDirection: "row",
-    justifyContent: "space-around",
-    padding: 18,
-    borderRadius: 4,
+    alignItems: "center",
+    marginBottom: 14,
   },
-  toggleButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 24,
+  cardHeaderIcon: {
+    fontSize: 22,
+    marginRight: 8,
   },
-  toggleActive: {
-    backgroundColor: theme.colors.secondary,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 6,
-  },
-  toggleTextActive: {
+  cardHeaderTitle: {
+    fontSize: theme.fonts.lg,
     fontWeight: "700",
+    color: theme.colors.textPrimary,
+  },
+  toggleRow: {
+    flexDirection: "row",
+    backgroundColor: theme.colors.inputBackground,
+    borderRadius: 12,
+    padding: 4,
+    marginBottom: 16,
+  },
+  toggleBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    alignItems: "center",
+    borderRadius: 10,
+  },
+  toggleBtnActive: {
+    backgroundColor: theme.colors.white,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
   },
   toggleText: {
-    color: theme.colors.white,
-    fontSize: theme.fonts.xl,
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    color: theme.colors.textMuted,
+  },
+  toggleTextActive: {
+    color: theme.colors.textPrimary,
+  },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+    marginBottom: 4,
+  },
+  currentRow: {
+    backgroundColor: "#EEF0FF",
+  },
+  rankIcon: {
+    width: 36,
+    fontSize: 20,
+    textAlign: "center",
+  },
+  rankNumber: {
+    width: 36,
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    color: theme.colors.textMuted,
+    textAlign: "center",
+  },
+  rowName: {
+    flex: 1,
+    fontSize: theme.fonts.sm,
+    fontWeight: "500",
+    color: theme.colors.textPrimary,
+  },
+  rowPoints: {
+    fontSize: theme.fonts.sm,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+  },
+  currentText: {
+    color: theme.colors.brand,
+    fontWeight: "700",
+  },
+  youBadge: {
+    backgroundColor: theme.colors.inputBackground,
+    borderRadius: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 8,
+    marginRight: 8,
+  },
+  youBadgeText: {
+    fontSize: theme.fonts.xs,
+    color: theme.colors.textMuted,
   },
 });
 
