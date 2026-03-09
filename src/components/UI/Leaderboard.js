@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import theme from "../../styles/theme";
 
-const RANK_ICONS = ["🥇", "🥈", "🎖️"];
+const RANK_ICONS = ["🥇", "🥈", "🥉"];
 const RANK_BG = [
   theme.colors.rankBg1,
   theme.colors.rankBg2,
