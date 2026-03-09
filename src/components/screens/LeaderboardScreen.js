@@ -3,14 +3,14 @@ import React, { useState, useMemo } from "react";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 
 const RANK_ICONS = ["🥇", "🥈", "🎖️"];
 const RANK_BG = ["#FFFBEB", "#F8F8F8", "#FFF5F0"];
 
 const LeaderboardScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const currentUser = users && users.length ? users[0] : null;
+  const { users, currentUser } = useUser();
   // State -------------------------------
   const [filter, setFilter] = useState("Global");
 
@@ -18,13 +18,13 @@ const LeaderboardScreen = ({ navigation }) => {
   const currentRegion = currentUser?.Region;
 
   const displayedUsers = useMemo(() => {
-    const sorted = [...users].sort(
+    const sorted = [...(users || [])].sort(
       (a, b) => (b.CurrentPoints || 0) - (a.CurrentPoints || 0),
     );
     if (filter === "Global") return sorted;
     if (!currentRegion) return sorted;
     return sorted.filter((u) => u.Region === currentRegion);
-  }, [filter, currentRegion]);
+  }, [users, filter, currentRegion]);
 
   // View --------------------------------
   return (

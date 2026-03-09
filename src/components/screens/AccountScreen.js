@@ -8,7 +8,7 @@
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
@@ -16,7 +16,7 @@ import theme from "../../styles/theme";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const user = users && users.length ? users[0] : null;
+  const { currentUser: user } = useUser();
   if (!user) return null;
   const level = Math.floor(user.TotalExperience / 100);
   const xpForNext = (level + 1) * 100;

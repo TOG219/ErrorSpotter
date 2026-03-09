@@ -11,12 +11,13 @@ import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import challenges from "../../data/challenge";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import pointsByDifficulty from "../../data/points";
 import theme from "../../styles/theme";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
+  const { currentUser, addPointsToCurrentUser } = useUser();
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
@@ -40,10 +41,8 @@ const ChallengeScreen = ({ navigation, route }) => {
       const difficulty = (challenge && challenge.Difficulty) || "Medium";
       const ADD_POINTS =
         pointsByDifficulty[difficulty] ?? pointsByDifficulty["Medium"];
-      if (users && users.length) {
-        users[0].CurrentPoints = (users[0].CurrentPoints || 0) + ADD_POINTS;
-        users[0].TotalExperience = (users[0].TotalExperience || 0) + ADD_POINTS;
-      }
+      // update user via context so UI updates across the app
+      addPointsToCurrentUser(ADD_POINTS);
       if (timerId.current) {
         clearInterval(timerId.current);
         timerId.current = null;

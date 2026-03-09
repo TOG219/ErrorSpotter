@@ -9,14 +9,14 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import { determineRank } from "../../data/rank";
 import challenges from "../../data/challenge";
 import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const user = users && users.length ? users[0] : null;
+  const { currentUser: user } = useUser();
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
   if (!user) return null;
   // State -------------------------------

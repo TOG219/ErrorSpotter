@@ -1,17 +1,13 @@
 import React from "react";
 import { Image, StyleSheet, Text, View, Pressable } from "react-native";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import LevelProgressBar from "./LevelProgressBar";
 import theme from "../../styles/theme";
 
 const TopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
-  const user = users && users.length ? users[0] : null;
+  const { currentUser: user } = useUser(); // Get current user from context
   if (!user) return null;
-
-  // State -------------------------------
-
-  // Handlers ----------------------------
 
   // View --------------------------------
   const level = Math.floor(user.TotalExperience / 100);

@@ -5,13 +5,12 @@ import Leaderboard from "../UI/Leaderboard";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import challenges from "../../data/challenge";
 
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
-  const currentUser = users && users.length ? users[0] : null;
-  const displayedUsers = users;
+  const { users: displayedUsers, currentUser } = useUser();
   const level = currentUser ? Math.floor(currentUser.TotalExperience / 100) : 0;
   const progress = currentUser ? (currentUser.TotalExperience % 100) / 100 : 0;
 
