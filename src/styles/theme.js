@@ -6,6 +6,8 @@ const theme = {
     black: "#000000",
     dark: "#4a4a4a",
     light: "#e6e6e6",
+    muted: "#d1d1d1",
+    highlight: "#ffd54f",
   },
   sizes: {
     cardWidth: 320,

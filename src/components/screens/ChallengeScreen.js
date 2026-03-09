@@ -179,12 +179,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   timerText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 22,
     fontWeight: "600",
   },
   livesText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 18,
     fontWeight: "600",
   },
@@ -199,18 +199,18 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   code: {
-    color: "#fff",
+    color: theme.colors.white,
     fontFamily: "monospace",
     fontSize: 16,
     lineHeight: 22,
     flexWrap: "wrap",
   },
   word: {
-    color: "#fff",
+    color: theme.colors.white,
   },
   selectedWord: {
-    backgroundColor: "#ffd54f",
-    color: "#000",
+    backgroundColor: theme.colors.highlight,
+    color: theme.colors.black,
   },
   errorWord: {},
   submitButton: {

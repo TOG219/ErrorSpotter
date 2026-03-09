@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   itemText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 16,
   },
   currentItem: {
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   regionLabel: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 22,
     fontWeight: "700",
     marginBottom: 8,

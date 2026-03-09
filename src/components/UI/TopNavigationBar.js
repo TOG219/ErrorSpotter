@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   streakText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 16,
     fontWeight: "600",
   },
@@ -85,10 +85,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   progressFill: {
-    backgroundColor: "#4a4a4a",
+    backgroundColor: theme.colors.dark,
   },
   progressEmpty: {
-    backgroundColor: "#e6e6e6",
+    backgroundColor: theme.colors.light,
   },
   avatarWrap: {
     width: theme.sizes.avatarSize,

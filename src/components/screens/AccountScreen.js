@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 15,
-    borderColor: "#d3d3d3",
+    borderColor: theme.colors.primary,
   },
   container: {
     flex: 1,
@@ -99,13 +99,13 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: "#ffffff",
+    backgroundColor: theme.colors.white,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarInitial: {
     fontSize: 40,
-    color: "#000",
+    color: theme.colors.black,
     fontWeight: "600",
   },
   profileCard: {
@@ -118,11 +118,11 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 20,
-    color: "#fff",
+    color: theme.colors.white,
     marginBottom: 6,
   },
   levelLabel: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 16,
     marginBottom: 8,
   },
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   statRow: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 14,
     marginBottom: 6,
   },

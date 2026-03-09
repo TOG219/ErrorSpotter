@@ -1,5 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, View } from "react-native";
+import theme from "../../styles/theme";
 
 const Screen = ({ children }) => {
   // Initialisations ---------------------
@@ -19,7 +20,7 @@ const styles = StyleSheet.create({
   screen: {
     padding: 15,
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.white,
   },
 });
 

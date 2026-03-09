@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import theme from "../../styles/theme";
 
 const Leaderboard = ({ users = [], currentUser = null }) => {
   const displayed = useMemo(() => {
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   itemText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 16,
   },
   currentItem: {

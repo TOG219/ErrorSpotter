@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   itemText: {
-    color: "#fff",
+    color: theme.colors.white,
     fontSize: 16,
   },
   currentItem: {
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
   levelInnerBox: {
     width: "100%",
-    backgroundColor: "#d1d1d1",
+    backgroundColor: theme.colors.muted,
     paddingVertical: 18,
     paddingHorizontal: 18,
     borderRadius: 6,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   progressBar: {
     width: 240,
     height: 24,
-    backgroundColor: "#e6e6e6",
+    backgroundColor: theme.colors.light,
     borderRadius: 4,
     overflow: "hidden",
   },
