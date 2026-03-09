@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AccountScreen from "./src/components/screens/AccountScreen";
@@ -7,66 +7,64 @@ import ChallengeScreen from "./src/components/screens/ChallengeScreen";
 import HomeScreen from "./src/components/screens/HomeScreen";
 import LeaderboardScreen from "./src/components/screens/LeaderboardScreen";
 import LogInScreen from "./src/components/screens/LogInScreen";
+import theme from "./src/styles/theme";
+import { UserProvider } from "./src/context/UserContext";
 
 const Stack = createNativeStackNavigator();
 
 export const App = () => {
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="HomeScreen" //HomeScreen AccountScreen
-        screenOptions={{
-          headerStyle: { backgroundColor: "black" },
-          headerTintColor: "white",
-        }}
-      >
-        <Stack.Screen
-          name="HomeScreen"
-          component={HomeScreen}
-          options={{ title: "Home Screen" }}
-        />
+    <UserProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="HomeScreen"
+          screenOptions={{
+            headerStyle: { backgroundColor: theme.colors.navBackground },
+            headerTintColor: theme.colors.white,
+            headerTitleStyle: { fontWeight: "700" },
+          }}
+        >
+          <Stack.Screen
+            name="HomeScreen"
+            component={HomeScreen}
+            options={{ title: "Home Screen" }}
+          />
 
-        <Stack.Screen
-          name="AccountScreen"
-          component={AccountScreen}
-          options={{ title: "Account Screen" }}
-        />
+          <Stack.Screen
+            name="AccountScreen"
+            component={AccountScreen}
+            options={{ title: "Account" }}
+          />
 
-        <Stack.Screen
-          name="AwardScreen"
-          component={AwardScreen}
-          options={{ title: "Award Screen" }}
-        />
+          <Stack.Screen
+            name="AwardScreen"
+            component={AwardScreen}
+            options={{ title: "Results" }}
+          />
 
-        <Stack.Screen
-          name="ChallengeScreen"
-          component={ChallengeScreen}
-          options={{ title: "Challenge Screen" }}
-        />
+          <Stack.Screen
+            name="ChallengeScreen"
+            component={ChallengeScreen}
+            options={{ title: "Challenge" }}
+          />
 
-        <Stack.Screen
-          name="LeaderboardScreen"
-          component={LeaderboardScreen}
-          options={{ title: "Leaderboard Screen" }}
-        />
+          <Stack.Screen
+            name="LeaderboardScreen"
+            component={LeaderboardScreen}
+            options={{ title: "Leaderboard" }}
+          />
 
-        <Stack.Screen
-          name="LogInScreen"
-          component={LogInScreen}
-          options={{ title: "LogInScreen" }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+          <Stack.Screen
+            name="LogInScreen"
+            component={LogInScreen}
+            options={{ headerShown: false }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </UserProvider>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+const styles = StyleSheet.create({});
 
 export default App;

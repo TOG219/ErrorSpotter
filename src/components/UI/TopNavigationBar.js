@@ -1,35 +1,39 @@
 import React from "react";
 import { Image, StyleSheet, Text, View, Pressable } from "react-native";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import LevelProgressBar from "./LevelProgressBar";
 import theme from "../../styles/theme";
 
 const TopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
-  const user = users && users.length ? users[0] : null;
+  const { currentUser: user } = useUser(); // Get current user from context
   if (!user) return null;
-
-  // State -------------------------------
-
-  // Handlers ----------------------------
 
   // View --------------------------------
   const level = Math.floor(user.TotalExperience / 100);
-  const progress = (user.TotalExperience % 100) / 100; // fraction towards next level
+  const progress = (user.TotalExperience % 100) / 100;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.streakBox}>
-        <Text style={styles.streakText}>{user.CurrentStreak} day Streak!</Text>
-      </View>
+    <View style={styles.cardWrap}>
+      <View style={styles.container}>
+        {/* Streak badge */}
+        <View style={styles.streakBox}>
+          <Text style={styles.streakText}>
+            🔥 {user.CurrentStreak} day Streak!
+          </Text>
+        </View>
 
-      <View style={styles.levelBox}>
-        <Text style={styles.levelLabel}>Level {level}</Text>
-        <LevelProgressBar progress={progress} />
-      </View>
+        {/* Level + progress */}
+        <View style={styles.levelBox}>
+          <Text style={styles.levelLabel}>Level {level}</Text>
+          <LevelProgressBar progress={progress} />
+        </View>
 
-      <View style={styles.avatarWrap}>
-        <Pressable onPress={() => navigation.navigate("AccountScreen")}>
+        {/* Avatar */}
+        <Pressable
+          style={styles.avatarWrap}
+          onPress={() => navigation.navigate("AccountScreen")}
+        >
           {user.ProfilePicture ? (
             <Image
               source={{ uri: user.ProfilePicture }}
@@ -49,53 +53,40 @@ const TopNavigationBar = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
-  //TODO update styling to match designs
   container: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: 12,
-    backgroundColor: theme.colors.primary,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: "transparent",
   },
   streakBox: {
-    backgroundColor: theme.colors.secondary,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 6,
+    backgroundColor: theme.colors.inputBackground,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 10,
   },
   streakText: {
-    color: theme.colors.white,
-    fontSize: 16,
+    color: theme.colors.textPrimary,
+    fontSize: theme.fonts.sm,
     fontWeight: "600",
   },
   levelBox: {
     flex: 1,
-    marginHorizontal: 16,
+    marginHorizontal: 14,
   },
   levelLabel: {
-    color: theme.colors.white,
-    fontSize: theme.fonts.lg,
-    marginBottom: 8,
-  },
-  progressTrack: {
-    height: 18,
-    backgroundColor: theme.colors.secondary,
-    borderRadius: 6,
-    overflow: "hidden",
-    flexDirection: "row",
-  },
-  progressFill: {
-    backgroundColor: theme.colors.dark,
-  },
-  progressEmpty: {
-    backgroundColor: theme.colors.light,
+    color: theme.colors.textPrimary,
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    marginBottom: 6,
   },
   avatarWrap: {
     width: theme.sizes.avatarSize,
     height: theme.sizes.avatarSize,
     borderRadius: theme.sizes.avatarSize / 2,
-    alignItems: "center",
-    justifyContent: "center",
+    overflow: "hidden",
   },
   avatar: {
     width: theme.sizes.avatarSize,
@@ -109,11 +100,26 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.white,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 6,
+    borderColor: theme.colors.inputBackground,
   },
   avatarInitial: {
     fontSize: 20,
-    color: theme.colors.black,
+    color: theme.colors.textPrimary,
     fontWeight: "700",
+  },
+  cardWrap: {
+    marginHorizontal: 12,
+    marginVertical: 8,
+    backgroundColor: theme.colors.white,
+    borderRadius: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    shadowColor: theme.colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 3,
   },
 });
 

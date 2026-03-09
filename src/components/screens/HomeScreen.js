@@ -6,16 +6,17 @@ import {
   View,
   Alert,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
-import users from "../../data/users";
+import { useUser } from "../../context/UserContext";
 import { determineRank } from "../../data/rank";
 import challenges from "../../data/challenge";
 import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const user = users && users.length ? users[0] : null;
+  const { currentUser: user } = useUser();
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
   if (!user) return null;
   // State -------------------------------
@@ -34,105 +35,157 @@ const HomeScreen = ({ navigation }) => {
       return;
     }
 
-    // If challenges exist for the difficulty, pick one at random and
-    // navigate to ChallengeScreen passing it as a route param.
     const selected = found[Math.floor(Math.random() * found.length)];
     navigation.navigate("ChallengeScreen", { challenge: selected });
   };
 
   // View --------------------------------
-
   return (
     <Screen>
       <TopNavigationBar navigation={navigation} />
       <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.difficultyWrap}>
-          <Pressable
-            style={styles.diffButton}
-            onPress={() => selectDifficulty("Easy")}
-          >
-            <Text style={styles.diffText}>Easy (Beginner)</Text>
+        {/* Difficulty card */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Choose Difficulty</Text>
+          <Text style={styles.cardSubtitle}>Select your challenge level</Text>
+
+          <Pressable onPress={() => selectDifficulty("Easy")}>
+            <LinearGradient
+              colors={[theme.colors.easyStart, theme.colors.easyEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.diffButton}
+            >
+              <Text style={styles.diffText}>Easy (Beginner)</Text>
+            </LinearGradient>
           </Pressable>
-          <Pressable
-            style={styles.diffButton}
-            onPress={() => selectDifficulty("Medium")}
-          >
-            <Text style={styles.diffText}>Medium</Text>
+
+          <Pressable onPress={() => selectDifficulty("Medium")}>
+            <LinearGradient
+              colors={[theme.colors.mediumStart, theme.colors.mediumEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.diffButton}
+            >
+              <Text style={styles.diffText}>Medium</Text>
+            </LinearGradient>
           </Pressable>
-          <Pressable
-            style={styles.diffButton}
-            onPress={() => selectDifficulty("Hard")}
-          >
-            <Text style={styles.diffText}>Hard</Text>
+
+          <Pressable onPress={() => selectDifficulty("Hard")}>
+            <LinearGradient
+              colors={[theme.colors.hardStart, theme.colors.hardEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.diffButton}
+            >
+              <Text style={styles.diffText}>Hard</Text>
+            </LinearGradient>
           </Pressable>
         </View>
 
-        <Pressable
-          style={styles.leaderboardButton}
-          onPress={() => navigation.navigate("LeaderboardScreen")}
-        >
-          <Text style={styles.leaderboardText}>Leaderboard</Text>
-        </Pressable>
+        {/* Bottom row */}
+        <View style={styles.bottomRow}>
+          <Pressable
+            style={styles.smallCard}
+            onPress={() => navigation.navigate("LeaderboardScreen")}
+          >
+            <Text style={styles.smallCardIcon}>🏆</Text>
+            <Text style={styles.smallCardLabel}>Leaderboard</Text>
+          </Pressable>
 
-        <View style={styles.rankWrap}>
-          <Text style={styles.rankText}>{currentRank}</Text>
+          <View style={styles.smallCard}>
+            <Text style={styles.smallCardIcon}>🎖️</Text>
+            <Text style={styles.smallCardRank}>{currentRank}</Text>
+            <View style={styles.rankBadge}>
+              <Text style={styles.rankBadgeText}>Current Rank</Text>
+            </View>
+          </View>
         </View>
       </ScrollView>
     </Screen>
   );
 };
-//TODO Update syling to match other screens
-//Fix box sizes to match design
+
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    paddingVertical: 24,
+    paddingHorizontal: 16,
+    paddingVertical: 20,
+    alignItems: "stretch",
   },
-  difficultyWrap: {
-    width: theme.sizes.cardWidth,
-    height: theme.sizes.diffHeight,
-    backgroundColor: theme.colors.primary,
-    alignItems: "center",
-    justifyContent: "space-around",
-    paddingVertical: 12,
-    borderRadius: 6,
+  card: {
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 16,
+    shadowColor: theme.colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  cardTitle: {
+    fontSize: theme.fonts.lg,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+    marginBottom: 4,
+  },
+  cardSubtitle: {
+    fontSize: theme.fonts.sm,
+    color: theme.colors.textMuted,
+    marginBottom: 16,
   },
   diffButton: {
-    width: theme.sizes.buttonWidth,
     height: 56,
-    backgroundColor: "transparent",
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
+    marginBottom: 10,
   },
   diffText: {
     color: theme.colors.white,
-    fontSize: theme.fonts.lg,
+    fontSize: theme.fonts.md,
+    fontWeight: "700",
   },
-  leaderboardButton: {
-    marginTop: 18,
-    width: theme.sizes.buttonWidth,
-    height: theme.sizes.buttonHeight,
-    backgroundColor: theme.colors.primary,
+  bottomRow: {
+    flexDirection: "row",
+    gap: 12,
+  },
+  smallCard: {
+    flex: 1,
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 20,
     alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 6,
+    shadowColor: theme.colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
   },
-  leaderboardText: {
-    color: theme.colors.white,
-    fontSize: theme.fonts.xl,
+  smallCardIcon: {
+    fontSize: 30,
+    marginBottom: 8,
   },
-  rankWrap: {
-    marginTop: 16,
-    width: theme.sizes.buttonWidth,
-    height: theme.sizes.buttonHeight,
-    backgroundColor: theme.colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 6,
+  smallCardLabel: {
+    fontSize: theme.fonts.sm,
+    fontWeight: "600",
+    color: theme.colors.textPrimary,
   },
-  rankText: {
-    color: theme.colors.white,
-    fontSize: theme.fonts.xl,
+  smallCardRank: {
+    fontSize: theme.fonts.md,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+    marginBottom: 6,
+  },
+  rankBadge: {
+    backgroundColor: theme.colors.inputBackground,
+    borderRadius: 20,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+  },
+  rankBadgeText: {
+    fontSize: theme.fonts.xs,
+    color: theme.colors.textMuted,
   },
 });
 
