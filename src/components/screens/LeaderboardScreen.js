@@ -3,6 +3,7 @@ import React, { useState, useMemo } from "react";
 import Leaderboard from "../UI/Leaderboard";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
+import theme from "../../styles/theme";
 import users from "../../data/users";
 
 const LeaderboardScreen = ({ navigation }) => {
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
   },
   card: {
     width: "100%",
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     padding: 18,
     borderRadius: 4,
     marginBottom: 20,
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 30,
-    color: "#fff",
+    color: theme.colors.white,
     marginBottom: 12,
   },
   list: {
@@ -120,7 +121,7 @@ const styles = StyleSheet.create({
   },
   toggleCard: {
     width: "100%",
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     flexDirection: "row",
     justifyContent: "space-around",
     padding: 18,
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   toggleActive: {
-    backgroundColor: "#bfbfbf",
+    backgroundColor: theme.colors.secondary,
     paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 6,
@@ -140,8 +141,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   toggleText: {
-    color: "#fff",
-    fontSize: 20,
+    color: theme.colors.white,
+    fontSize: theme.fonts.xl,
   },
 });
 

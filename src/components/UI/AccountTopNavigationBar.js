@@ -1,6 +1,7 @@
 import React from "react";
 import { Image, StyleSheet, Text, View, Pressable } from "react-native";
 import users from "../../data/users";
+import theme from "../../styles/theme";
 
 const AccountTopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
@@ -36,28 +37,28 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     padding: 12,
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
   },
   streakBox: {
-    backgroundColor: "#bfbfbf",
+    backgroundColor: theme.colors.secondary,
     paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 6,
   },
   signoutBox: {
-    backgroundColor: "#bfbfbf",
+    backgroundColor: theme.colors.secondary,
     paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 6,
   },
   streakText: {
-    color: "#fff",
-    fontSize: 16,
+    color: theme.colors.white,
+    fontSize: theme.fonts.lg,
     fontWeight: "600",
   },
   signoutText: {
-    color: "#fff",
-    fontSize: 16,
+    color: theme.colors.white,
+    fontSize: theme.fonts.lg,
     fontWeight: "600",
   },
 });

@@ -11,6 +11,7 @@ import users from "../../data/users";
 import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
+import theme from "../../styles/theme";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -52,9 +53,7 @@ const AccountScreen = ({ navigation }) => {
             <Text style={styles.statRow}>
               Experience: {user.TotalExperience}
             </Text>
-            <Text style={styles.statRow}>
-              Lifetime points: {user.LifeTimePoints}
-            </Text>
+
             <Text style={styles.statRow}>
               Current points: {user.CurrentPoints}
             </Text>
@@ -62,7 +61,7 @@ const AccountScreen = ({ navigation }) => {
               Current rank: {determineRank(user.CurrentPoints)}
             </Text>
             <Text style={styles.statRow}>
-              Highest rank: {determineRank(user.LifeTimePoints)}
+              Highest rank: {determineRank(user.TotalExperience)}
             </Text>
           </View>
 
@@ -111,7 +110,7 @@ const styles = StyleSheet.create({
   },
   profileCard: {
     width: 300,
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     padding: 14,
     marginTop: 18,
     borderRadius: 6,
@@ -138,14 +137,14 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   editButton: {
-    backgroundColor: "#d3d3d3",
+    backgroundColor: theme.colors.primary,
     paddingVertical: 8,
     paddingHorizontal: 20,
     borderRadius: 6,
   },
   editButtonText: {
-    color: "#ffffff",
-    fontSize: 16,
+    color: theme.colors.white,
+    fontSize: theme.fonts.md,
     fontWeight: "600",
   },
 });
