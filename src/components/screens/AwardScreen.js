@@ -7,6 +7,7 @@ import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import { useUser } from "../../context/UserContext";
 import challenges from "../../data/challenge";
+import attempts from "../../data/attempt";
 
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -25,6 +26,18 @@ const AwardScreen = ({ navigation, route }) => {
 
   const addedPoints = route && route.params && route.params.addedPoints;
   const prevChallenge = route && route.params && route.params.prevChallenge;
+  const timeTaken = route?.params?.timeTaken ?? 0;
+
+  const averageTime = React.useMemo(() => {
+    const validAttempts = attempts.filter(
+      (a) =>
+        a.ChallengeID === prevChallenge?.ChallengeID &&
+        a.IsCorrect
+    );
+    if (validAttempts.length === 0) return "--";
+    const total = validAttempts.reduce((acc, curr) => acc + (curr.TimeTaken || 0), 0);
+    return Math.round(total / validAttempts.length);
+  }, [prevChallenge, attempts.length]);
 
   const handleNextChallenge = () => {
     const difficulty = prevChallenge?.Difficulty || "Medium";
@@ -54,6 +67,10 @@ const AwardScreen = ({ navigation, route }) => {
           <View style={styles.bannerLeft}>
             <Text style={styles.bannerLabel}>Challenge Complete!</Text>
             <Text style={styles.bannerXP}>+{addedPoints ?? 0} XP</Text>
+            <View style={styles.bannerStats}>
+              <Text style={styles.bannerTime}>Completed in {timeTaken}s</Text>
+              <Text style={styles.bannerAvg}>Community Avg: {averageTime}{averageTime !== "--" ? "s" : ""}</Text>
+            </View>
           </View>
           <Text style={styles.bannerIcon}>📈</Text>
         </LinearGradient>
@@ -113,6 +130,22 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: 28,
     fontWeight: "800",
+  },
+  bannerTime: {
+    color: theme.colors.white,
+    fontSize: 15,
+    fontWeight: "600",
+    opacity: 0.9,
+  },
+  bannerAvg: {
+    color: theme.colors.white,
+    fontSize: 13,
+    fontWeight: "500",
+    opacity: 0.8,
+  },
+  bannerStats: {
+    marginTop: 4,
+    gap: 2,
   },
   bannerIcon: {
     fontSize: 36,

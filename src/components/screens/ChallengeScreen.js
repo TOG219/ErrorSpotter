@@ -14,6 +14,7 @@ import challenges from "../../data/challenge";
 import { useUser } from "../../context/UserContext";
 import pointsByDifficulty from "../../data/points";
 import theme from "../../styles/theme";
+import attempts from "../../data/attempt";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -23,8 +24,21 @@ const ChallengeScreen = ({ navigation, route }) => {
   const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60);
   const [showHint, setShowHint] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
+
+  const saveAttempt = (isCorrect) => {
+    attempts.push({
+      AttemptID: Date.now(),
+      UserID: currentUser?.UserID || 1,
+      ChallengeID: challenge?.ChallengeID,
+      TimeTaken: 60 - secondsLeft,
+      HintsUsed: hintUsed ? 1 : 0,
+      IsCorrect: isCorrect,
+      DateOfAttempt: new Date().toISOString(),
+    });
+  };
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
@@ -48,9 +62,11 @@ const ChallengeScreen = ({ navigation, route }) => {
         clearInterval(timerId.current);
         timerId.current = null;
       }
+      saveAttempt(true);
       navigation.replace("AwardScreen", {
         addedPoints: ADD_POINTS,
         prevChallenge: challenge,
+        timeTaken: 60 - secondsLeft,
       });
     } else {
       setSelectedToken(null);
@@ -61,6 +77,7 @@ const ChallengeScreen = ({ navigation, route }) => {
           clearInterval(timerId.current);
           timerId.current = null;
         }
+        saveAttempt(false);
         Alert.alert("Out of lives");
         navigation.navigate("HomeScreen");
       } else {
@@ -108,6 +125,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   useEffect(() => {
     if (secondsLeft === 0 && !timeExpiredRef.current) {
       timeExpiredRef.current = true;
+      saveAttempt(false);
       Alert.alert("Out of time!", "", [
         { text: "OK", onPress: () => navigation.navigate("HomeScreen") },
       ]);
@@ -195,7 +213,10 @@ const ChallengeScreen = ({ navigation, route }) => {
             </View>
           ) : (
             <Pressable
-              onPress={() => setShowHint(true)}
+              onPress={() => {
+                setShowHint(true);
+                setHintUsed(true);
+              }}
               style={styles.hintButton}
             >
               <Text style={styles.hintButtonText}>Need a Hint?</Text>
