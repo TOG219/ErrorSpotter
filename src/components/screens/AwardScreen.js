@@ -25,6 +25,7 @@ const AwardScreen = ({ navigation, route }) => {
 
   const addedPoints = route && route.params && route.params.addedPoints;
   const prevChallenge = route && route.params && route.params.prevChallenge;
+  const timeTaken = route?.params?.timeTaken ?? 0;
 
   const handleNextChallenge = () => {
     const difficulty = prevChallenge?.Difficulty || "Medium";
@@ -54,6 +55,7 @@ const AwardScreen = ({ navigation, route }) => {
           <View style={styles.bannerLeft}>
             <Text style={styles.bannerLabel}>Challenge Complete!</Text>
             <Text style={styles.bannerXP}>+{addedPoints ?? 0} XP</Text>
+            <Text style={styles.bannerTime}>Completed in {timeTaken}s</Text>
           </View>
           <Text style={styles.bannerIcon}>📈</Text>
         </LinearGradient>
@@ -113,6 +115,13 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: 28,
     fontWeight: "800",
+  },
+  bannerTime: {
+    color: theme.colors.white,
+    fontSize: 16,
+    fontWeight: "600",
+    opacity: 0.9,
+    marginTop: 4,
   },
   bannerIcon: {
     fontSize: 36,

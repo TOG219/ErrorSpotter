@@ -51,6 +51,7 @@ const ChallengeScreen = ({ navigation, route }) => {
       navigation.replace("AwardScreen", {
         addedPoints: ADD_POINTS,
         prevChallenge: challenge,
+        timeTaken: 60 - secondsLeft,
       });
     } else {
       setSelectedToken(null);
