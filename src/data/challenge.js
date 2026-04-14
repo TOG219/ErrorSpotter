@@ -7,6 +7,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Easy",
+
+    Hint: `One of the data types is written in lowercase.`,
   },
   {
     ChallengeID: 2,
@@ -16,6 +18,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Easy",
+
+    Hint: `The method used to print the string is incorrect.`,
   },
   {
     ChallengeID: 3,
@@ -25,6 +29,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Medium",
+
+    Hint: `The method used to print the string is incorrect.`,
   },
   {
     ChallengeID: 4,
@@ -34,6 +40,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Medium",
+
+    Hint: `The parameter name is incorrect. It should be "args".`,
   },
   {
     ChallengeID: 5,
@@ -43,6 +51,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Hard",
+
+    Hint: `The class name is incorrect.`,
   },
   {
     ChallengeID: 6,
@@ -52,6 +62,8 @@ const challenge = [
     }
 }`,
     Difficulty: "Hard",
+
+    Hint: `The class name is incorrect.`,
   },
 ];
 
