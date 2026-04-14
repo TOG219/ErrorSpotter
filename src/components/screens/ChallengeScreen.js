@@ -22,6 +22,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60);
+  const [showHint, setShowHint] = useState(false);
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
   // Handlers ----------------------------
@@ -184,6 +185,22 @@ const ChallengeScreen = ({ navigation, route }) => {
             <Text style={styles.submitText}>Submit Answer</Text>
           </LinearGradient>
         </Pressable>
+
+        {/* Hint Section */}
+        {challenge &&
+          challenge.Hint &&
+          (showHint ? (
+            <View style={styles.hintContainer}>
+              <Text style={styles.hintText}>💡 {challenge.Hint}</Text>
+            </View>
+          ) : (
+            <Pressable
+              onPress={() => setShowHint(true)}
+              style={styles.hintButton}
+            >
+              <Text style={styles.hintButtonText}>Need a Hint?</Text>
+            </Pressable>
+          ))}
       </ScrollView>
     </Screen>
   );
@@ -275,6 +292,28 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: theme.fonts.lg,
     fontWeight: "700",
+  },
+  hintButton: {
+    alignItems: "center",
+    padding: 12,
+    marginTop: 8,
+  },
+  hintButtonText: {
+    color: theme.colors.brand,
+    fontSize: theme.fonts.md,
+    fontWeight: "600",
+  },
+  hintContainer: {
+    backgroundColor: theme.colors.inputBackground,
+    padding: 16,
+    borderRadius: 12,
+    marginTop: 16,
+    alignItems: "center",
+  },
+  hintText: {
+    color: theme.colors.textPrimary,
+    fontSize: theme.fonts.md,
+    textAlign: "center",
   },
 });
 
