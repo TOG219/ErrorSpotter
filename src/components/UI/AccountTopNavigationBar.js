@@ -1,17 +1,25 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import theme from "../../styles/theme";
+import { supabase } from "../../../utils/supabase";
 
 const AccountTopNavigationBar = ({ navigation }) => {
   // Initialisations ---------------------
   // State -------------------------------
   // Handlers ----------------------------
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "LogInScreen" }],
+    });
+  };
   // View --------------------------------
   return (
     <View style={styles.container}>
       <Pressable
         style={styles.signoutButton}
-        onPress={() => navigation.navigate("LogInScreen")}
+        onPress={handleSignOut}
       >
         <Text style={styles.signoutText}>↪ Sign out</Text>
       </Pressable>

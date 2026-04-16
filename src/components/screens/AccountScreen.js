@@ -1,4 +1,4 @@
-﻿import {
+import {
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,6 +13,7 @@ import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
 import theme from "../../styles/theme";
+import { supabase } from "../../../utils/supabase";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -25,6 +26,14 @@ const AccountScreen = ({ navigation }) => {
   const highestRank = determineRank(user.TotalExperience);
   // State -------------------------------
   // Handlers ----------------------------
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      console.error("Failed to sign out:", error.message);
+      return;
+    }
+    navigation.replace("LogInScreen");
+  };
   // View --------------------------------
   return (
     <Screen>
@@ -94,6 +103,28 @@ const AccountScreen = ({ navigation }) => {
           </View>
         </View>
 
+        {/* Streak card */}
+        <View style={[styles.highestRankCard, { flexDirection: "row", alignItems: "center", justifyContent: "space-between" }]}>
+          <View>
+            <Text style={styles.statLabel}>Current Streak</Text>
+            {user.IsOnStreak ? (
+              <Text style={[styles.statValue, { color: theme.colors.hardStart || "#f97316" }]}>
+                🔥 {user.CurrentStreak} {user.CurrentStreak === 1 ? "day" : "days"}
+              </Text>
+            ) : (
+              <Text style={[styles.statValue, { color: theme.colors.textMuted, fontSize: 16 }]}>
+                No Streak!
+              </Text>
+            )}
+          </View>
+          <View style={{ alignItems: "flex-end" }}>
+            <Text style={styles.statLabel}>Longest Streak</Text>
+            <Text style={[styles.statValue, { color: theme.colors.brand, fontSize: 18 }]}>
+              🏅 {user.LongestStreak || 0} {(user.LongestStreak || 0) === 1 ? "day" : "days"}
+            </Text>
+          </View>
+        </View>
+
         {/* Highest rank */}
         <View style={styles.highestRankCard}>
           <Text style={styles.statLabel}>Highest rank</Text>
@@ -120,6 +151,14 @@ const AccountScreen = ({ navigation }) => {
           >
             <Text style={styles.editButtonText}>✏️ Edit Profile</Text>
           </LinearGradient>
+        </Pressable>
+
+        {/* Sign Out Button */}
+        <Pressable 
+          onPress={handleSignOut}
+          style={{ marginTop: 12, paddingVertical: 12 }}
+        >
+          <Text style={{ color: theme.colors.error || "red", fontWeight: "700", fontSize: 16 }}>Sign Out</Text>
         </Pressable>
       </ScrollView>
     </Screen>

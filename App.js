@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
+import { supabase } from "./utils/supabase";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AccountScreen from "./src/components/screens/AccountScreen";
 import AwardScreen from "./src/components/screens/AwardScreen";
@@ -17,7 +19,7 @@ export const App = () => {
     <UserProvider>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="HomeScreen"
+          initialRouteName="LogInScreen"
           screenOptions={{
             headerStyle: { backgroundColor: theme.colors.navBackground },
             headerTintColor: theme.colors.white,

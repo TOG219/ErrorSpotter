@@ -10,43 +10,48 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
-import challenges from "../../data/challenge";
 import { useUser } from "../../context/UserContext";
 import pointsByDifficulty from "../../data/points";
 import theme from "../../styles/theme";
-import attempts from "../../data/attempt";
+import { supabase } from "../../../utils/supabase";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
-  const { currentUser, addPointsToCurrentUser } = useUser();
+  const { currentUser, addPointsToCurrentUser, refreshUser } = useUser();
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
   const [secondsLeft, setSecondsLeft] = useState(60);
   const [showHint, setShowHint] = useState(false);
   const [hintUsed, setHintUsed] = useState(false);
+  const [feedbackMsg, setFeedbackMsg] = useState("");
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
 
-  const saveAttempt = (isCorrect) => {
-    attempts.push({
-      AttemptID: Date.now(),
-      UserID: currentUser?.UserID || 1,
-      ChallengeID: challenge?.ChallengeID,
+  const saveAttempt = async (isCorrect) => {
+    if (!challenge) return;
+    
+    const attemptData = {
+      UserID: currentUser?.UserID,
+      ChallengeID: challenge.ChallengeID,
       TimeTaken: 60 - secondsLeft,
       HintsUsed: hintUsed ? 1 : 0,
       IsCorrect: isCorrect,
       DateOfAttempt: new Date().toISOString(),
-    });
+    };
+
+    const { error } = await supabase.from("attempt").insert([attemptData]);
+    if (error) console.error("Error saving attempt:", error.message);
   };
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    setFeedbackMsg("");
     if (selectedToken === null) {
-      Alert.alert("Please find the error!");
+      setFeedbackMsg("Please find the error before submitting!");
       return;
     }
     const tokens = tokenize(challenge ? challenge.Code : "");
@@ -56,13 +61,15 @@ const ChallengeScreen = ({ navigation, route }) => {
       const difficulty = (challenge && challenge.Difficulty) || "Medium";
       const ADD_POINTS =
         pointsByDifficulty[difficulty] ?? pointsByDifficulty["Medium"];
-      // update user via context so UI updates across the app
-      addPointsToCurrentUser(ADD_POINTS);
+      
       if (timerId.current) {
         clearInterval(timerId.current);
         timerId.current = null;
       }
-      saveAttempt(true);
+      
+      await addPointsToCurrentUser(ADD_POINTS);
+      await saveAttempt(true);
+      
       navigation.replace("AwardScreen", {
         addedPoints: ADD_POINTS,
         prevChallenge: challenge,
@@ -72,16 +79,16 @@ const ChallengeScreen = ({ navigation, route }) => {
       setSelectedToken(null);
       const newLives = lives - 1;
       setLives(newLives);
-      if (newLives < 0) {
+      if (newLives <= 0) {
         if (timerId.current) {
           clearInterval(timerId.current);
           timerId.current = null;
         }
-        saveAttempt(false);
-        Alert.alert("Out of lives");
-        navigation.navigate("HomeScreen");
+        await saveAttempt(false);
+        setFeedbackMsg("Game Over! Out of lives.");
+        setTimeout(() => navigation.navigate("HomeScreen"), 1500);
       } else {
-        Alert.alert("Wrong Answer");
+        setFeedbackMsg("Wrong Answer - Try again!");
       }
     }
   };
@@ -99,9 +106,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   };
 
   // View --------------------------------
-  const challenge =
-    (route && route.params && route.params.challenge) ||
-    (challenges && challenges.length ? challenges[0] : null);
+  const challenge = route?.params?.challenge || null;
 
   const formatTime = (secs) =>
     `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
@@ -203,6 +208,10 @@ const ChallengeScreen = ({ navigation, route }) => {
             <Text style={styles.submitText}>Submit Answer</Text>
           </LinearGradient>
         </Pressable>
+
+        {feedbackMsg ? (
+           <Text style={{ color: theme.colors.error || "red", textAlign: "center", marginTop: 12, fontWeight: "700" }}>{feedbackMsg}</Text>
+        ) : null}
 
         {/* Hint Section */}
         {challenge &&

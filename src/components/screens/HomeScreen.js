@@ -1,3 +1,4 @@
+import React, { useEffect } from "react";
 import {
   Pressable,
   ScrollView,
@@ -11,26 +12,40 @@ import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import { useUser } from "../../context/UserContext";
 import { determineRank } from "../../data/rank";
-import challenges from "../../data/challenge";
+import { supabase } from "../../../utils/supabase";
 import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const { currentUser: user } = useUser();
+  const { currentUser: user, authLoading } = useUser();
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
-  if (!user) return null;
+  
+  useEffect(() => {
+    // Only redirect if we are strictly finished loading, have no user,
+    // AND HomeScreen is the currently focused screen (not buried under AwardScreen etc.)
+    if (!authLoading && !user && navigation.isFocused()) {
+      navigation.replace("LogInScreen");
+    }
+  }, [user, navigation, authLoading]);
+
+  // If still fetching from DB via context, show elegant loading UI forever until it resolves
+  if (authLoading || !user) {
+    return (
+      <View style={{ flex: 1, backgroundColor: theme.colors.pageBackground, justifyContent: "center", alignItems: "center" }}>
+        <Text style={{ color: theme.colors.textMuted, fontSize: 18, fontWeight: "600" }}>Authenticating...</Text>
+      </View>
+    );
+  }
+
   // State -------------------------------
   // Handlers ----------------------------
-  const selectDifficulty = (difficulty) => {
-    const found =
-      challenges && challenges.length
-        ? challenges.filter(
-            (c) =>
-              (c.Difficulty || "").toLowerCase() === difficulty.toLowerCase(),
-          )
-        : [];
+  const selectDifficulty = async (difficulty) => {
+    const { data: found, error } = await supabase
+      .from("challenge")
+      .select("*")
+      .ilike("Difficulty", difficulty);
 
-    if (!found || found.length === 0) {
+    if (error || !found || found.length === 0) {
       Alert.alert(`No code challenge of ${difficulty} difficulty was found!`);
       return;
     }
