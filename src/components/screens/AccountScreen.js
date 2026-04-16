@@ -95,6 +95,28 @@ const AccountScreen = ({ navigation }) => {
           </View>
         </View>
 
+        {/* Streak card */}
+        <View style={[styles.highestRankCard, { flexDirection: "row", alignItems: "center", justifyContent: "space-between" }]}>
+          <View>
+            <Text style={styles.statLabel}>Current Streak</Text>
+            {user.IsOnStreak ? (
+              <Text style={[styles.statValue, { color: theme.colors.hardStart || "#f97316" }]}>
+                🔥 {user.CurrentStreak} {user.CurrentStreak === 1 ? "day" : "days"}
+              </Text>
+            ) : (
+              <Text style={[styles.statValue, { color: theme.colors.textMuted, fontSize: 16 }]}>
+                No Streak!
+              </Text>
+            )}
+          </View>
+          <View style={{ alignItems: "flex-end" }}>
+            <Text style={styles.statLabel}>Longest Streak</Text>
+            <Text style={[styles.statValue, { color: theme.colors.brand, fontSize: 18 }]}>
+              🏅 {user.LongestStreak || 0} {(user.LongestStreak || 0) === 1 ? "day" : "days"}
+            </Text>
+          </View>
+        </View>
+
         {/* Highest rank */}
         <View style={styles.highestRankCard}>
           <Text style={styles.statLabel}>Highest rank</Text>
@@ -127,7 +149,6 @@ const AccountScreen = ({ navigation }) => {
         <Pressable 
           onPress={async () => {
             await supabase.auth.signOut();
-            navigation.navigate("LogInScreen");
           }}
           style={{ marginTop: 12, paddingVertical: 12 }}
         >

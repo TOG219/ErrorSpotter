@@ -17,21 +17,22 @@ import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
-  const { currentUser: user } = useUser();
+  const { currentUser: user, authLoading } = useUser();
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
   
   useEffect(() => {
-    if (!user) {
-      // Small timeout allows useUser fetch to complete on fresh load without flashing LogIn Screen instantly
-      const t = setTimeout(() => navigation.replace("LogInScreen"), 500);
-      return () => clearTimeout(t);
+    // Only redirect if we are strictly finished loading, have no user,
+    // AND HomeScreen is the currently focused screen (not buried under AwardScreen etc.)
+    if (!authLoading && !user && navigation.isFocused()) {
+      navigation.replace("LogInScreen");
     }
-  }, [user, navigation]);
+  }, [user, navigation, authLoading]);
 
-  if (!user) {
+  // If still fetching from DB via context, show elegant loading UI forever until it resolves
+  if (authLoading || !user) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.colors.pageBackground, justifyContent: "center", alignItems: "center" }}>
-        <Text style={{ color: theme.colors.textMuted }}>Loading...</Text>
+        <Text style={{ color: theme.colors.textMuted, fontSize: 18, fontWeight: "600" }}>Authenticating...</Text>
       </View>
     );
   }

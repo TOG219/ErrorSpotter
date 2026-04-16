@@ -53,10 +53,7 @@ const LogInScreen = ({ navigation }) => {
       setErrorMessage(result.error.message);
     } else {
       if (isSignup && !result.data?.session) {
-        Alert.alert(
-          "Check your email",
-          "Your account was created. Please confirm your email before logging in."
-        );
+        setErrorMessage("Account created! Please check your email to confirm before logging in.");
         return;
       }
 

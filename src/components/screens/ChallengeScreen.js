@@ -17,7 +17,7 @@ import { supabase } from "../../../utils/supabase";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
-  const { currentUser, addPointsToCurrentUser } = useUser();
+  const { currentUser, addPointsToCurrentUser, refreshUser } = useUser();
   // State -------------------------------
   const [selectedToken, setSelectedToken] = useState(null);
   const [lives, setLives] = useState(5);
