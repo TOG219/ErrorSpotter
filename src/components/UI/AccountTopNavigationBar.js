@@ -9,8 +9,10 @@ const AccountTopNavigationBar = ({ navigation }) => {
   // Handlers ----------------------------
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    // The UserContext auth listener will detect the sign-out,
-    // clear currentUser, and HomeScreen will redirect to LogInScreen automatically.
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "LogInScreen" }],
+    });
   };
   // View --------------------------------
   return (
