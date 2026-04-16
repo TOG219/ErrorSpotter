@@ -26,6 +26,10 @@ const AccountScreen = ({ navigation }) => {
   const highestRank = determineRank(user.TotalExperience);
   // State -------------------------------
   // Handlers ----------------------------
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigation.replace("LogInScreen");
+  };
   // View --------------------------------
   return (
     <Screen>
@@ -147,9 +151,7 @@ const AccountScreen = ({ navigation }) => {
 
         {/* Sign Out Button */}
         <Pressable 
-          onPress={async () => {
-            await supabase.auth.signOut();
-          }}
+          onPress={handleSignOut}
           style={{ marginTop: 12, paddingVertical: 12 }}
         >
           <Text style={{ color: theme.colors.error || "red", fontWeight: "700", fontSize: 16 }}>Sign Out</Text>
