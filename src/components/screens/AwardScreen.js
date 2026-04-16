@@ -1,13 +1,12 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import Leaderboard from "../UI/Leaderboard";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import theme from "../../styles/theme";
 import { useUser } from "../../context/UserContext";
-import challenges from "../../data/challenge";
-import attempts from "../../data/attempt";
+import { supabase } from "../../../utils/supabase";
 
 const AwardScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -28,28 +27,38 @@ const AwardScreen = ({ navigation, route }) => {
   const prevChallenge = route && route.params && route.params.prevChallenge;
   const timeTaken = route?.params?.timeTaken ?? 0;
 
-  const averageTime = React.useMemo(() => {
-    const validAttempts = attempts.filter(
-      (a) =>
-        a.ChallengeID === prevChallenge?.ChallengeID &&
-        a.IsCorrect
-    );
-    if (validAttempts.length === 0) return "--";
-    const total = validAttempts.reduce((acc, curr) => acc + (curr.TimeTaken || 0), 0);
-    return Math.round(total / validAttempts.length);
-  }, [prevChallenge, attempts.length]);
+  const [averageTime, setAverageTime] = useState("--");
 
-  const handleNextChallenge = () => {
+  useEffect(() => {
+    async function fetchAvg() {
+      if (!prevChallenge) return;
+      const { data } = await supabase
+        .from("attempt")
+        .select("TimeTaken")
+        .eq("ChallengeID", prevChallenge.ChallengeID)
+        .eq("IsCorrect", true);
+
+      if (data && data.length > 0) {
+        const total = data.reduce((acc, curr) => acc + (curr.TimeTaken || 0), 0);
+        setAverageTime(Math.round(total / data.length));
+      }
+    }
+    fetchAvg();
+  }, [prevChallenge]);
+
+  const handleNextChallenge = async () => {
     const difficulty = prevChallenge?.Difficulty || "Medium";
-    const candidates = (challenges || []).filter(
-      (c) =>
-        c.Difficulty === difficulty &&
-        c.ChallengeID !== prevChallenge?.ChallengeID,
-    );
-    const pool = candidates.length ? candidates : challenges;
-    const next = pool[Math.floor(Math.random() * pool.length)];
-    if (next) {
+    const { data: candidates, error } = await supabase
+      .from("challenge")
+      .select("*")
+      .ilike("Difficulty", difficulty)
+      .neq("ChallengeID", prevChallenge?.ChallengeID || -1);
+
+    if (candidates && candidates.length > 0) {
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
       navigation.replace("ChallengeScreen", { challenge: next });
+    } else {
+      navigation.replace("HomeScreen");
     }
   };
 

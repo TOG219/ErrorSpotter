@@ -24,6 +24,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   const [secondsLeft, setSecondsLeft] = useState(60);
   const [showHint, setShowHint] = useState(false);
   const [hintUsed, setHintUsed] = useState(false);
+  const [feedbackMsg, setFeedbackMsg] = useState("");
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
 
@@ -47,9 +48,10 @@ const ChallengeScreen = ({ navigation, route }) => {
     setSelectedToken((prev) => (prev === idx ? null : idx));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    setFeedbackMsg("");
     if (selectedToken === null) {
-      Alert.alert("Please find the error!");
+      setFeedbackMsg("Please find the error before submitting!");
       return;
     }
     const tokens = tokenize(challenge ? challenge.Code : "");
@@ -59,13 +61,15 @@ const ChallengeScreen = ({ navigation, route }) => {
       const difficulty = (challenge && challenge.Difficulty) || "Medium";
       const ADD_POINTS =
         pointsByDifficulty[difficulty] ?? pointsByDifficulty["Medium"];
-      // update user via context so UI updates across the app
-      addPointsToCurrentUser(ADD_POINTS);
+      
       if (timerId.current) {
         clearInterval(timerId.current);
         timerId.current = null;
       }
-      saveAttempt(true);
+      
+      await addPointsToCurrentUser(ADD_POINTS);
+      await saveAttempt(true);
+      
       navigation.replace("AwardScreen", {
         addedPoints: ADD_POINTS,
         prevChallenge: challenge,
@@ -75,16 +79,16 @@ const ChallengeScreen = ({ navigation, route }) => {
       setSelectedToken(null);
       const newLives = lives - 1;
       setLives(newLives);
-      if (newLives < 0) {
+      if (newLives <= 0) {
         if (timerId.current) {
           clearInterval(timerId.current);
           timerId.current = null;
         }
-        saveAttempt(false);
-        Alert.alert("Out of lives");
-        navigation.navigate("HomeScreen");
+        await saveAttempt(false);
+        setFeedbackMsg("Game Over! Out of lives.");
+        setTimeout(() => navigation.navigate("HomeScreen"), 1500);
       } else {
-        Alert.alert("Wrong Answer");
+        setFeedbackMsg("Wrong Answer - Try again!");
       }
     }
   };
@@ -204,6 +208,10 @@ const ChallengeScreen = ({ navigation, route }) => {
             <Text style={styles.submitText}>Submit Answer</Text>
           </LinearGradient>
         </Pressable>
+
+        {feedbackMsg ? (
+           <Text style={{ color: theme.colors.error || "red", textAlign: "center", marginTop: 12, fontWeight: "700" }}>{feedbackMsg}</Text>
+        ) : null}
 
         {/* Hint Section */}
         {challenge &&

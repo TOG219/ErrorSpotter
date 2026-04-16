@@ -90,9 +90,13 @@ export const UserProvider = ({ children }) => {
     }));
 
     // DB update
-    await supabase.from("users")
+    const { error: updateError } = await supabase.from("users")
       .update({ CurrentPoints: newPoints, TotalExperience: newExp })
       .eq("UserID", currentUser.UserID);
+      
+    if (updateError) {
+      console.error("Failed executing UPDATE matching UserID on points:", updateError.message);
+    }
       
     // Refresh leaderboard optionally
     fetchLeaderboard();
