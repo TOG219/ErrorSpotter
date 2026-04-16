@@ -31,7 +31,18 @@ const LogInScreen = ({ navigation }) => {
     setLoading(true);
     let result;
     if (isSignup) {
-      result = await supabase.auth.signUp({ email, password });
+      const emailRedirectTo =
+        process.env.EXPO_PUBLIC_SUPABASE_EMAIL_REDIRECT_TO ||
+        process.env.EXPO_PUBLIC_SITE_URL ||
+        (typeof window !== "undefined" ? window.location.origin : undefined);
+
+      result = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          ...(emailRedirectTo ? { emailRedirectTo } : {}),
+        },
+      });
     } else {
       result = await supabase.auth.signInWithPassword({ email, password });
     }
@@ -41,6 +52,14 @@ const LogInScreen = ({ navigation }) => {
     if (result.error) {
       setErrorMessage(result.error.message);
     } else {
+      if (isSignup && !result.data?.session) {
+        Alert.alert(
+          "Check your email",
+          "Your account was created. Please confirm your email before logging in."
+        );
+        return;
+      }
+
       navigation.navigate("HomeScreen");
     }
   };
