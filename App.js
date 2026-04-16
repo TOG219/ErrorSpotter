@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
+import { supabase } from "./utils/supabase";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AccountScreen from "./src/components/screens/AccountScreen";
 import AwardScreen from "./src/components/screens/AwardScreen";
@@ -13,6 +15,23 @@ import { UserProvider } from "./src/context/UserContext";
 const Stack = createNativeStackNavigator();
 
 export const App = () => {
+  const [todos, setTodos] = useState([]);
+
+  useEffect(() => {
+    async function getTodos() {
+      const { data: fetchedTodos, error } = await supabase.from("todos").select();
+
+      if (error) {
+        console.error("Error fetching Supabase data:", error.message);
+      } else if (fetchedTodos) {
+        console.log("Supabase Todos successfully loaded:", fetchedTodos);
+        setTodos(fetchedTodos);
+      }
+    }
+
+    getTodos();
+  }, []);
+
   return (
     <UserProvider>
       <NavigationContainer>
