@@ -1,37 +1,76 @@
-import React, { createContext, useContext, useState, useMemo } from "react";
-import initialUsers from "../data/users";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { supabase } from "../../utils/supabase";
 
 const UserContext = createContext(null);
 
 export const UserProvider = ({ children }) => {
-  // Keep users in state so changes re-render consumers
-  const [users, setUsers] = useState(() => {
-    // clone to avoid mutating the source file object across reloads
-    return (initialUsers || []).map((u) => ({ ...u }));
-  });
-
-  const currentUser = users && users.length ? users[0] : null;
-
-  const addPointsToCurrentUser = (points) => {
-    if (!currentUser) return;
-    setUsers((prev) => {
-      const next = prev.map((u, i) => {
-        if (i !== 0) return u;
-        return {
-          ...u,
-          CurrentPoints: (u.CurrentPoints || 0) + points,
-          TotalExperience: (u.TotalExperience || 0) + points,
-        };
-      });
-      return next;
+  const [currentUser, setCurrentUser] = useState(null);
+  const [users, setUsers] = useState([]); // For leaderboard
+  
+  useEffect(() => {
+    // Check active session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      fetchUser(session);
     });
+
+    // Listen to auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      fetchUser(session);
+    });
+
+    // Fetch users for leaderboard
+    fetchLeaderboard();
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const fetchUser = async (session) => {
+    if (!session?.user) {
+      setCurrentUser(null);
+      return;
+    }
+    const { data } = await supabase
+      .from("users")
+      .select("*")
+      .eq("UserID", session.user.id)
+      .single();
+    
+    setCurrentUser(data || null);
   };
 
-  const setCurrentUser = (partial) => {
+  const fetchLeaderboard = async () => {
+    const { data } = await supabase
+      .from("users")
+      .select("*")
+      .order("CurrentPoints", { ascending: false })
+      .limit(50);
+    setUsers(data || []);
+  };
+
+  const addPointsToCurrentUser = async (points) => {
     if (!currentUser) return;
-    setUsers((prev) => {
-      return prev.map((u, i) => (i === 0 ? { ...u, ...partial } : u));
-    });
+    const newPoints = (currentUser.CurrentPoints || 0) + points;
+    const newExp = (currentUser.TotalExperience || 0) + points;
+    
+    // Optimistic UI update
+    setCurrentUser(prev => ({ 
+      ...prev, 
+      CurrentPoints: newPoints, 
+      TotalExperience: newExp 
+    }));
+
+    // DB update
+    await supabase.from("users")
+      .update({ CurrentPoints: newPoints, TotalExperience: newExp })
+      .eq("UserID", currentUser.UserID);
+      
+    // Refresh leaderboard optionally
+    fetchLeaderboard();
+  };
+
+  const setManualUser = (partial) => {
+    if (!currentUser) return;
+    setCurrentUser(prev => ({ ...prev, ...partial }));
   };
 
   const value = useMemo(
@@ -39,10 +78,10 @@ export const UserProvider = ({ children }) => {
       users,
       currentUser,
       addPointsToCurrentUser,
-      setCurrentUser,
+      setCurrentUser: setManualUser,
       setUsers,
     }),
-    [users],
+    [users, currentUser],
   );
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;

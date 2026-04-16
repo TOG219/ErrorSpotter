@@ -1,3 +1,4 @@
+import React, { useEffect } from "react";
 import {
   Pressable,
   ScrollView,
@@ -11,26 +12,39 @@ import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
 import { useUser } from "../../context/UserContext";
 import { determineRank } from "../../data/rank";
-import challenges from "../../data/challenge";
+import { supabase } from "../../../utils/supabase";
 import theme from "../../styles/theme";
 
 const HomeScreen = ({ navigation }) => {
   // Initialisations ---------------------
   const { currentUser: user } = useUser();
   const currentRank = user ? determineRank(user.CurrentPoints) : "";
-  if (!user) return null;
+  
+  useEffect(() => {
+    if (!user) {
+      // Small timeout allows useUser fetch to complete on fresh load without flashing LogIn Screen instantly
+      const t = setTimeout(() => navigation.replace("LogInScreen"), 500);
+      return () => clearTimeout(t);
+    }
+  }, [user, navigation]);
+
+  if (!user) {
+    return (
+      <View style={{ flex: 1, backgroundColor: theme.colors.pageBackground, justifyContent: "center", alignItems: "center" }}>
+        <Text style={{ color: theme.colors.textMuted }}>Loading...</Text>
+      </View>
+    );
+  }
+
   // State -------------------------------
   // Handlers ----------------------------
-  const selectDifficulty = (difficulty) => {
-    const found =
-      challenges && challenges.length
-        ? challenges.filter(
-            (c) =>
-              (c.Difficulty || "").toLowerCase() === difficulty.toLowerCase(),
-          )
-        : [];
+  const selectDifficulty = async (difficulty) => {
+    const { data: found, error } = await supabase
+      .from("challenge")
+      .select("*")
+      .ilike("Difficulty", difficulty);
 
-    if (!found || found.length === 0) {
+    if (error || !found || found.length === 0) {
       Alert.alert(`No code challenge of ${difficulty} difficulty was found!`);
       return;
     }

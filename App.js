@@ -15,28 +15,11 @@ import { UserProvider } from "./src/context/UserContext";
 const Stack = createNativeStackNavigator();
 
 export const App = () => {
-  const [todos, setTodos] = useState([]);
-
-  useEffect(() => {
-    async function getTodos() {
-      const { data: fetchedTodos, error } = await supabase.from("todos").select();
-
-      if (error) {
-        console.error("Error fetching Supabase data:", error.message);
-      } else if (fetchedTodos) {
-        console.log("Supabase Todos successfully loaded:", fetchedTodos);
-        setTodos(fetchedTodos);
-      }
-    }
-
-    getTodos();
-  }, []);
-
   return (
     <UserProvider>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="HomeScreen"
+          initialRouteName="LogInScreen"
           screenOptions={{
             headerStyle: { backgroundColor: theme.colors.navBackground },
             headerTintColor: theme.colors.white,

@@ -10,11 +10,10 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
 import TopNavigationBar from "../UI/TopNavigationBar";
-import challenges from "../../data/challenge";
 import { useUser } from "../../context/UserContext";
 import pointsByDifficulty from "../../data/points";
 import theme from "../../styles/theme";
-import attempts from "../../data/attempt";
+import { supabase } from "../../../utils/supabase";
 
 const ChallengeScreen = ({ navigation, route }) => {
   // Initialisations ---------------------
@@ -28,16 +27,20 @@ const ChallengeScreen = ({ navigation, route }) => {
   const timerId = useRef(null);
   const timeExpiredRef = useRef(false);
 
-  const saveAttempt = (isCorrect) => {
-    attempts.push({
-      AttemptID: Date.now(),
-      UserID: currentUser?.UserID || 1,
-      ChallengeID: challenge?.ChallengeID,
+  const saveAttempt = async (isCorrect) => {
+    if (!challenge) return;
+    
+    const attemptData = {
+      UserID: currentUser?.UserID,
+      ChallengeID: challenge.ChallengeID,
       TimeTaken: 60 - secondsLeft,
       HintsUsed: hintUsed ? 1 : 0,
       IsCorrect: isCorrect,
       DateOfAttempt: new Date().toISOString(),
-    });
+    };
+
+    const { error } = await supabase.from("attempt").insert([attemptData]);
+    if (error) console.error("Error saving attempt:", error.message);
   };
   // Handlers ----------------------------
   const handleTokenPress = (idx) => {
@@ -99,9 +102,7 @@ const ChallengeScreen = ({ navigation, route }) => {
   };
 
   // View --------------------------------
-  const challenge =
-    (route && route.params && route.params.challenge) ||
-    (challenges && challenges.length ? challenges[0] : null);
+  const challenge = route?.params?.challenge || null;
 
   const formatTime = (secs) =>
     `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;

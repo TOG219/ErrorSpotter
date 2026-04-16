@@ -1,4 +1,4 @@
-﻿import {
+import {
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,6 +13,7 @@ import { determineRank } from "../../data/rank";
 import AccountTopNavigationBar from "../UI/AccountTopNavigationBar";
 import LevelProgressBar from "../UI/LevelProgressBar";
 import theme from "../../styles/theme";
+import { supabase } from "../../../utils/supabase";
 
 const AccountScreen = ({ navigation }) => {
   // Initialisations ---------------------
@@ -120,6 +121,17 @@ const AccountScreen = ({ navigation }) => {
           >
             <Text style={styles.editButtonText}>✏️ Edit Profile</Text>
           </LinearGradient>
+        </Pressable>
+
+        {/* Sign Out Button */}
+        <Pressable 
+          onPress={async () => {
+            await supabase.auth.signOut();
+            navigation.navigate("LogInScreen");
+          }}
+          style={{ marginTop: 12, paddingVertical: 12 }}
+        >
+          <Text style={{ color: theme.colors.error || "red", fontWeight: "700", fontSize: 16 }}>Sign Out</Text>
         </Pressable>
       </ScrollView>
     </Screen>

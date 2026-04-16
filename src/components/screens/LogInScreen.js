@@ -1,11 +1,50 @@
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, Text, TextInput, View, Pressable, Alert } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import theme from "../../styles/theme";
+import { supabase } from "../../../utils/supabase";
+import { useUser } from "../../context/UserContext";
+import { useEffect } from "react";
 
-const LogInScreen = () => {
-  // Initialisations ---------------------
+const LogInScreen = ({ navigation }) => {
   // State -------------------------------
+  const { currentUser } = useUser();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    if (currentUser) {
+      navigation.replace("HomeScreen");
+    }
+  }, [currentUser, navigation]);
+
   // Handlers ----------------------------
+  const handleAuth = async (isSignup) => {
+    setErrorMessage("");
+    if (!email || !password) {
+      setErrorMessage("Please enter an email and password.");
+      return;
+    }
+    
+    setLoading(true);
+    let result;
+    if (isSignup) {
+      result = await supabase.auth.signUp({ email, password });
+    } else {
+      result = await supabase.auth.signInWithPassword({ email, password });
+    }
+
+    setLoading(false);
+
+    if (result.error) {
+      setErrorMessage(result.error.message);
+    } else {
+      navigation.navigate("HomeScreen");
+    }
+  };
+
   // View --------------------------------
   return (
     <View style={styles.page}>
@@ -30,13 +69,16 @@ const LogInScreen = () => {
 
       {/* Form card */}
       <View style={styles.card}>
-        <Text style={styles.label}>Username</Text>
+        <Text style={styles.label}>Email</Text>
         <TextInput
           style={styles.input}
-          placeholder="Enter your username"
+          placeholder="Enter your email"
           placeholderTextColor={theme.colors.textMuted}
           autoCapitalize="none"
-          editable={false}
+          keyboardType="email-address"
+          value={email}
+          onChangeText={setEmail}
+          editable={!loading}
         />
 
         <Text style={styles.label}>Password</Text>
@@ -45,20 +87,34 @@ const LogInScreen = () => {
           placeholder="Enter your password"
           placeholderTextColor={theme.colors.textMuted}
           secureTextEntry
-          editable={false}
+          value={password}
+          onChangeText={setPassword}
+          editable={!loading}
         />
 
-        <LinearGradient
-          colors={[
-            theme.colors.brandGradientStart,
-            theme.colors.brandGradientEnd,
-          ]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.button}
-        >
-          <Text style={styles.buttonText}>Log in / Sign up</Text>
-        </LinearGradient>
+        {errorMessage ? (
+          <Text style={{ color: theme.colors.error || "red", marginBottom: 16, fontWeight: "600", textAlign: "center" }}>
+            {errorMessage}
+          </Text>
+        ) : null}
+
+        <Pressable onPress={() => handleAuth(false)} disabled={loading}>
+          <LinearGradient
+            colors={[
+              theme.colors.brandGradientStart,
+              theme.colors.brandGradientEnd,
+            ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.button}
+          >
+            <Text style={styles.buttonText}>{loading ? "Loading..." : "Log In"}</Text>
+          </LinearGradient>
+        </Pressable>
+
+        <Pressable onPress={() => handleAuth(true)} disabled={loading} style={{ marginTop: 12, alignItems: 'center' }}>
+          <Text style={{ color: theme.colors.brand, fontWeight: "600" }}>New here? Sign Up</Text>
+        </Pressable>
       </View>
     </View>
   );
