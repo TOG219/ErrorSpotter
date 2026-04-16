@@ -60,7 +60,7 @@ const LogInScreen = ({ navigation }) => {
         return;
       }
 
-      navigation.replace("HomeScreen");
+      navigation.navigate("HomeScreen");
     }
   };
 
