@@ -156,6 +156,11 @@ export const UserProvider = ({ children }) => {
     }
     // Optimistic local update
     setCurrentUser(prev => ({ ...prev, ...fields }));
+    setUsers(prev =>
+      prev.map(user =>
+        user.UserID === currentUser.UserID ? { ...user, ...fields } : user
+      )
+    );
     return null;
   };
 
