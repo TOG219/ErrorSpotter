@@ -170,7 +170,8 @@ export const UserProvider = ({ children }) => {
       return error.message;
     }
     if (!data) {
-      const message = "Profile update failed: no matching user row was updated.";
+      const message =
+        "Profile update failed: no matching user row was updated. The user may not exist or this profile update is not permitted.";
       console.error(message);
       return message;
     }
