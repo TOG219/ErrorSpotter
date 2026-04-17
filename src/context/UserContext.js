@@ -163,7 +163,7 @@ export const UserProvider = ({ children }) => {
       .from("users")
       .update(sanitizedFields)
       .eq("UserID", currentUser.UserID)
-      .select("UserID")
+      .select("*")
       .maybeSingle();
     if (error) {
       console.error("Failed to update profile:", error.message);
@@ -176,10 +176,10 @@ export const UserProvider = ({ children }) => {
       return message;
     }
     // Update local state after the Supabase update succeeds
-    setCurrentUser(prev => ({ ...prev, ...sanitizedFields }));
+    setCurrentUser(prev => ({ ...prev, ...data }));
     setUsers(prev =>
       prev.map(user =>
-        user.UserID === currentUser.UserID ? { ...user, ...sanitizedFields } : user
+        user.UserID === currentUser.UserID ? { ...user, ...data } : user
       )
     );
     return null;
