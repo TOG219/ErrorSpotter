@@ -7,6 +7,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AccountScreen from "./src/components/screens/AccountScreen";
 import AwardScreen from "./src/components/screens/AwardScreen";
 import ChallengeScreen from "./src/components/screens/ChallengeScreen";
+import EditProfileScreen from "./src/components/screens/EditProfileScreen";
 import HomeScreen from "./src/components/screens/HomeScreen";
 import LeaderboardScreen from "./src/components/screens/LeaderboardScreen";
 import LogInScreen from "./src/components/screens/LogInScreen";
@@ -55,6 +56,12 @@ export const App = () => {
             name="LeaderboardScreen"
             component={LeaderboardScreen}
             options={{ title: "Leaderboard" }}
+          />
+
+          <Stack.Screen
+            name="EditProfileScreen"
+            component={EditProfileScreen}
+            options={{ title: "Edit Profile" }}
           />
 
           <Stack.Screen
