@@ -159,19 +159,26 @@ export const UserProvider = ({ children }) => {
       return null;
     }
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("users")
       .update(sanitizedFields)
-      .eq("UserID", currentUser.UserID);
+      .eq("UserID", currentUser.UserID)
+      .select("UserID")
+      .maybeSingle();
     if (error) {
       console.error("Failed to update profile:", error.message);
       return error.message;
     }
-    // Optimistic local update
+    if (!data) {
+      const message = "Profile update failed: no matching user row was updated.";
+      console.error(message);
+      return message;
+    }
+    // Update local state after the Supabase update succeeds
     setCurrentUser(prev => ({ ...prev, ...sanitizedFields }));
     setUsers(prev =>
       prev.map(user =>
-        user.UserID === currentUser.UserID ? { ...user, ...fields } : user
+        user.UserID === currentUser.UserID ? { ...user, ...sanitizedFields } : user
       )
     );
     return null;
