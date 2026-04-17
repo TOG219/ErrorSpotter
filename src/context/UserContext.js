@@ -16,7 +16,10 @@ export const UserProvider = ({ children }) => {
 
     // Listen to auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      fetchUser(session);
+      // Defer Supabase calls out of the auth callback to avoid potential native deadlocks.
+      setTimeout(() => {
+        fetchUser(session);
+      }, 0);
     });
 
     // Fetch users for leaderboard
@@ -26,63 +29,76 @@ export const UserProvider = ({ children }) => {
   }, []);
 
   const fetchUser = async (sessionParam) => {
-    // If no explicit session is passed (like during a manual refresh), try grabbing current session
-    let activeSession = sessionParam;
-    if (!activeSession) {
-      const { data } = await supabase.auth.getSession();
-      activeSession = data?.session;
-    }
-
-    if (!activeSession?.user) {
-      setCurrentUser(null);
-      setAuthLoading(false);
-      return;
-    }
-
-    const { data, error } = await supabase
-      .from("users")
-      .select("*")
-      .eq("UserID", activeSession.user.id)
-      .single();
-    
-    if (data) {
-      // Lazy evaluation: If the user hasn't played today, the database trigger hasn't fired yet to reset the streak.
-      // We will override it to 0 dynamically in the UI so it doesn't show a false 5-day streak!
-      if (data.OnStreakEnd && new Date() > new Date(data.OnStreakEnd)) {
-        data.CurrentStreak = 0;
-        data.IsOnStreak = false;
+    try {
+      // If no explicit session is passed (like during a manual refresh), try grabbing current session
+      let activeSession = sessionParam;
+      if (!activeSession) {
+        const { data } = await supabase.auth.getSession();
+        activeSession = data?.session;
       }
-      setCurrentUser(data);
-    } else {
-      // The user is authenticated, but they don't have a record in `public.users` yet.
-      // Let's create a default skeleton profile for them so the app doesn't crash or loop.
-      const fallbackUser = {
-        UserID: activeSession.user.id,
-        Email: activeSession.user.email,
-        Username: activeSession.user.email?.split("@")[0] || "Player",
-        CurrentPoints: 0,
-        TotalExperience: 0,
-        IsOnStreak: false,
-        CurrentStreak: 0,
-        LongestStreak: 0,
-      };
 
-      // Try inserting into the database automatically
-      const { data: insertedData, error: insertError } = await supabase
+      if (!activeSession?.user) {
+        setCurrentUser(null);
+        return;
+      }
+
+      const { data, error } = await supabase
         .from("users")
-        .insert([fallbackUser])
-        .select()
+        .select("*")
+        .eq("UserID", activeSession.user.id)
         .single();
-        
-      if (!insertError && insertedData) {
-        setCurrentUser(insertedData);
-      } else {
-        console.error("Failed to auto-create profile row:", insertError?.message);
-        // Set the fallback user in memory regardless, so the loop is broken and they can use the app!
-        setCurrentUser(fallbackUser);
+      
+      // PGRST116 means no matching row; fresh signups are handled by fallback row creation below.
+      if (error && error.code !== "PGRST116") {
+        console.error(
+          `Failed loading user profile (${error.code || "unknown"}):`,
+          error.message
+        );
       }
+      
+      if (data) {
+        // Lazy evaluation: If the user hasn't played today, the database trigger hasn't fired yet to reset the streak.
+        // We will override it to 0 dynamically in the UI so it doesn't show a false 5-day streak!
+        if (data.OnStreakEnd && new Date() > new Date(data.OnStreakEnd)) {
+          data.CurrentStreak = 0;
+          data.IsOnStreak = false;
+        }
+        setCurrentUser(data);
+      } else {
+        // The user is authenticated, but they don't have a record in `public.users` yet.
+        // Let's create a default skeleton profile for them so the app doesn't crash or loop.
+        const fallbackUser = {
+          UserID: activeSession.user.id,
+          Email: activeSession.user.email,
+          Username: activeSession.user.email?.split("@")[0] || "Player",
+          CurrentPoints: 0,
+          TotalExperience: 0,
+          IsOnStreak: false,
+          CurrentStreak: 0,
+          LongestStreak: 0,
+        };
+
+        // Try inserting into the database automatically
+        const { data: insertedData, error: insertError } = await supabase
+          .from("users")
+          .insert([fallbackUser])
+          .select()
+          .single();
+          
+        if (!insertError && insertedData) {
+          setCurrentUser(insertedData);
+        } else {
+          console.error("Failed to auto-create profile row:", insertError?.message);
+          // Set the fallback user in memory regardless, so the loop is broken and they can use the app!
+          setCurrentUser(fallbackUser);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch user session/profile:", error?.message || error);
+      setCurrentUser(null);
+    } finally {
+      setAuthLoading(false);
     }
-    setAuthLoading(false);
   };
 
   const fetchLeaderboard = async () => {
