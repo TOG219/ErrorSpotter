@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, TextInput, View, Pressable, Alert } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  Pressable,
+  Alert,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import theme from "../../styles/theme";
 import { supabase } from "../../../utils/supabase";
@@ -13,7 +20,8 @@ const LogInScreen = ({ navigation }) => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [pendingEmailConfirmation, setPendingEmailConfirmation] = useState(false);
+  const [pendingEmailConfirmation, setPendingEmailConfirmation] =
+    useState(false);
 
   useEffect(() => {
     // Don't auto-redirect if the user just signed up and needs to confirm their email.
@@ -29,14 +37,14 @@ const LogInScreen = ({ navigation }) => {
       setErrorMessage("Please enter an email and password.");
       return;
     }
-    
+
     setLoading(true);
     let result;
     if (isSignup) {
       const emailRedirectTo =
         process.env.EXPO_PUBLIC_SUPABASE_EMAIL_REDIRECT_TO ||
         process.env.EXPO_PUBLIC_SITE_URL ||
-        (typeof window !== "undefined" ? window.location.origin : undefined);
+        (typeof window !== "undefined" && window.location ? window.location.origin : undefined);
 
       result = await supabase.auth.signUp({
         email,
@@ -57,7 +65,9 @@ const LogInScreen = ({ navigation }) => {
       if (isSignup && !result.data?.session) {
         // Email confirmation is required — block the auto-redirect useEffect.
         setPendingEmailConfirmation(true);
-        setErrorMessage("Account created! Please check your email to confirm before logging in.");
+        setErrorMessage(
+          "Account created! Please check your email to confirm before logging in.",
+        );
         return;
       }
 
@@ -113,7 +123,14 @@ const LogInScreen = ({ navigation }) => {
         />
 
         {errorMessage ? (
-          <Text style={{ color: theme.colors.error || "red", marginBottom: 16, fontWeight: "600", textAlign: "center" }}>
+          <Text
+            style={{
+              color: theme.colors.error || "red",
+              marginBottom: 16,
+              fontWeight: "600",
+              textAlign: "center",
+            }}
+          >
             {errorMessage}
           </Text>
         ) : null}
@@ -128,12 +145,20 @@ const LogInScreen = ({ navigation }) => {
             end={{ x: 1, y: 0 }}
             style={styles.button}
           >
-            <Text style={styles.buttonText}>{loading ? "Loading..." : "Log In"}</Text>
+            <Text style={styles.buttonText}>
+              {loading ? "Loading..." : "Log In"}
+            </Text>
           </LinearGradient>
         </Pressable>
 
-        <Pressable onPress={() => handleAuth(true)} disabled={loading} style={{ marginTop: 12, alignItems: 'center' }}>
-          <Text style={{ color: theme.colors.brand, fontWeight: "600" }}>New here? Sign Up</Text>
+        <Pressable
+          onPress={() => handleAuth(true)}
+          disabled={loading}
+          style={{ marginTop: 12, alignItems: "center" }}
+        >
+          <Text style={{ color: theme.colors.brand, fontWeight: "600" }}>
+            New here? Sign Up
+          </Text>
         </Pressable>
       </View>
     </View>
