@@ -13,12 +13,14 @@ const LogInScreen = ({ navigation }) => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [pendingEmailConfirmation, setPendingEmailConfirmation] = useState(false);
 
   useEffect(() => {
-    if (currentUser) {
+    // Don't auto-redirect if the user just signed up and needs to confirm their email.
+    if (currentUser && !pendingEmailConfirmation) {
       navigation.replace("HomeScreen");
     }
-  }, [currentUser, navigation]);
+  }, [currentUser, pendingEmailConfirmation, navigation]);
 
   // Handlers ----------------------------
   const handleAuth = async (isSignup) => {
@@ -53,6 +55,8 @@ const LogInScreen = ({ navigation }) => {
       setErrorMessage(result.error.message);
     } else {
       if (isSignup && !result.data?.session) {
+        // Email confirmation is required — block the auto-redirect useEffect.
+        setPendingEmailConfirmation(true);
         setErrorMessage("Account created! Please check your email to confirm before logging in.");
         return;
       }
