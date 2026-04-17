@@ -9,6 +9,7 @@ import {
   Text,
   TextInput,
   View,
+  Modal,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Screen from "../layout/Screen";
@@ -21,11 +22,13 @@ const EditProfileScreen = ({ navigation }) => {
 
   // State -------------------------------
   const [username, setUsername] = useState(user?.Username || "");
+  const [region, setRegion] = useState(user?.Region || "");
+  const [regionPickerOpen, setRegionPickerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   // Helpers -----------------------------
-  const hasChanges = username.trim() !== (user?.Username || "").trim();
+  const hasChanges = username.trim() !== (user?.Username || "").trim() || region !== (user?.Region || "");
 
   // Handlers ----------------------------
   const handleSave = async () => {
@@ -46,7 +49,7 @@ const EditProfileScreen = ({ navigation }) => {
     }
 
     setLoading(true);
-    const error = await updateProfile({ Username: trimmed });
+    const error = await updateProfile({ Username: trimmed, Region: region });
     setLoading(false);
 
     if (error) {
@@ -113,6 +116,42 @@ const EditProfileScreen = ({ navigation }) => {
               editable={!loading}
             />
             <Text style={styles.characterCount}>{username.length} / 30</Text>
+
+            {/* Region */}
+            <Text style={styles.label}>Region</Text>
+            <Pressable 
+              style={[styles.input, { justifyContent: 'center' }]} 
+              onPress={() => setRegionPickerOpen(true)}
+              disabled={loading}
+            >
+              <Text style={{ color: region ? theme.colors.textPrimary : theme.colors.textMuted, fontSize: 15 }}>
+                {region || "Select your region"}
+              </Text>
+            </Pressable>
+
+            <Modal visible={regionPickerOpen} transparent animationType="fade">
+              <Pressable style={styles.modalOverlay} onPress={() => setRegionPickerOpen(false)}>
+                <View style={styles.modalContent}>
+                  <Text style={styles.modalTitle}>Select Region</Text>
+                  {["Asia", "Africa", "North America", "South America", "Europe", "Australia"].map((r) => (
+                    <Pressable
+                      key={r}
+                      style={styles.modalOption}
+                      onPress={() => {
+                        setRegion(r);
+                        setRegionPickerOpen(false);
+                        setErrorMessage("");
+                      }}
+                    >
+                      <Text style={[styles.modalOptionText, region === r && styles.modalOptionSelected]}>{r}</Text>
+                    </Pressable>
+                  ))}
+                  <Pressable style={styles.modalCancel} onPress={() => setRegionPickerOpen(false)}>
+                    <Text style={styles.modalCancelText}>Cancel</Text>
+                  </Pressable>
+                </View>
+              </Pressable>
+            </Modal>
 
             {/* Error banner */}
             {errorMessage ? (
@@ -249,6 +288,51 @@ const styles = StyleSheet.create({
     color: theme.colors.textMuted,
     fontSize: theme.fonts.md,
     fontWeight: "600",
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "flex-end",
+  },
+  modalContent: {
+    backgroundColor: theme.colors.cardBackground,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+    paddingBottom: Platform.OS === "ios" ? 40 : 20,
+  },
+  modalTitle: {
+    fontSize: theme.fonts.md,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
+    marginBottom: 16,
+    textAlign: "center",
+  },
+  modalOption: {
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.borderLight || "#E5E7EB",
+    alignItems: "center",
+  },
+  modalOptionText: {
+    fontSize: 16,
+    color: theme.colors.textPrimary,
+  },
+  modalOptionSelected: {
+    color: theme.colors.brandGradientStart,
+    fontWeight: "700",
+  },
+  modalCancel: {
+    marginTop: 16,
+    paddingVertical: 16,
+    alignItems: "center",
+    backgroundColor: theme.colors.inputBackground,
+    borderRadius: 12,
+  },
+  modalCancelText: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: theme.colors.textMuted,
   },
 });
 

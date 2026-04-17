@@ -147,7 +147,7 @@ export const UserProvider = ({ children }) => {
   const updateProfile = async (fields) => {
     if (!currentUser) return "No user session.";
 
-    const editableProfileFields = ["Username", "ProfilePicture"];
+    const editableProfileFields = ["Username", "ProfilePicture", "Region"];
     const sanitizedFields = editableProfileFields.reduce((acc, key) => {
       if (fields[key] !== undefined) {
         acc[key] = fields[key];
