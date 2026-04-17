@@ -146,16 +146,29 @@ export const UserProvider = ({ children }) => {
    */
   const updateProfile = async (fields) => {
     if (!currentUser) return "No user session.";
+
+    const editableProfileFields = ["Username", "ProfilePicture"];
+    const sanitizedFields = editableProfileFields.reduce((acc, key) => {
+      if (fields[key] !== undefined) {
+        acc[key] = fields[key];
+      }
+      return acc;
+    }, {});
+
+    if (Object.keys(sanitizedFields).length === 0) {
+      return null;
+    }
+
     const { error } = await supabase
       .from("users")
-      .update(fields)
+      .update(sanitizedFields)
       .eq("UserID", currentUser.UserID);
     if (error) {
       console.error("Failed to update profile:", error.message);
       return error.message;
     }
     // Optimistic local update
-    setCurrentUser(prev => ({ ...prev, ...fields }));
+    setCurrentUser(prev => ({ ...prev, ...sanitizedFields }));
     setUsers(prev =>
       prev.map(user =>
         user.UserID === currentUser.UserID ? { ...user, ...fields } : user
