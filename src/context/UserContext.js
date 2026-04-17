@@ -140,12 +140,32 @@ export const UserProvider = ({ children }) => {
     setCurrentUser(prev => ({ ...prev, ...partial }));
   };
 
+  /**
+   * Update editable profile fields (e.g. Username) in Supabase and local state.
+   * Returns an error message string on failure, or null on success.
+   */
+  const updateProfile = async (fields) => {
+    if (!currentUser) return "No user session.";
+    const { error } = await supabase
+      .from("users")
+      .update(fields)
+      .eq("UserID", currentUser.UserID);
+    if (error) {
+      console.error("Failed to update profile:", error.message);
+      return error.message;
+    }
+    // Optimistic local update
+    setCurrentUser(prev => ({ ...prev, ...fields }));
+    return null;
+  };
+
   const value = useMemo(
     () => ({
       users,
       currentUser,
       addPointsToCurrentUser,
       setCurrentUser: setManualUser,
+      updateProfile,
       setUsers,
       refreshUser: fetchUser, // Exposed to refresh context safely from anywhere!
       authLoading,

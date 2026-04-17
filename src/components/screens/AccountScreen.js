@@ -139,7 +139,7 @@ const AccountScreen = ({ navigation }) => {
         </View>
 
         {/* Edit profile button */}
-        <Pressable>
+        <Pressable onPress={() => navigation.navigate("EditProfileScreen")}>
           <LinearGradient
             colors={[
               theme.colors.brandGradientStart,
