@@ -171,7 +171,7 @@ export const UserProvider = ({ children }) => {
     }
     if (!data) {
       const message =
-        "Profile update failed: no matching user row was updated. The user may not exist or this profile update is not permitted.";
+        "Profile update failed: no matching user found for the current UserID.";
       console.error(message);
       return message;
     }
@@ -179,7 +179,7 @@ export const UserProvider = ({ children }) => {
     setCurrentUser(prev => ({ ...prev, ...data }));
     setUsers(prev =>
       prev.map(user =>
-        user.UserID === currentUser.UserID ? { ...user, ...data } : user
+        user.UserID === currentUser.UserID ? { ...user, ...sanitizedFields } : user
       )
     );
     return null;
