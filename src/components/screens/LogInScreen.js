@@ -6,12 +6,16 @@ import {
   View,
   Pressable,
   Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+  Platform,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import theme from "../../styles/theme";
 import { supabase } from "../../../utils/supabase";
 import { useUser } from "../../context/UserContext";
 import { useEffect } from "react";
+import Screen from "../layout/Screen";
 
 const LogInScreen = ({ navigation }) => {
   // State -------------------------------
@@ -44,7 +48,9 @@ const LogInScreen = ({ navigation }) => {
       const emailRedirectTo =
         process.env.EXPO_PUBLIC_SUPABASE_EMAIL_REDIRECT_TO ||
         process.env.EXPO_PUBLIC_SITE_URL ||
-        (typeof window !== "undefined" && window.location ? window.location.origin : undefined);
+        (typeof window !== "undefined" && window.location
+          ? window.location.origin
+          : undefined);
 
       result = await supabase.auth.signUp({
         email,
@@ -77,101 +83,113 @@ const LogInScreen = ({ navigation }) => {
 
   // View --------------------------------
   return (
-    <View style={styles.page}>
-      {/* Logo */}
-      <View style={styles.logoWrap}>
-        <LinearGradient
-          colors={[
-            theme.colors.brandGradientStart,
-            theme.colors.brandGradientEnd,
-          ]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.logoBox}
+    <Screen>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={styles.page}
+          keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.logoText}>{"</>"}</Text>
-        </LinearGradient>
-      </View>
+          {/* Logo */}
+          <View style={styles.logoWrap}>
+            <LinearGradient
+              colors={[
+                theme.colors.brandGradientStart,
+                theme.colors.brandGradientEnd,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.logoBox}
+            >
+              <Text style={styles.logoText}>{"</>"}</Text>
+            </LinearGradient>
+          </View>
 
-      {/* Title */}
-      <Text style={styles.appName}>ErrSpotter</Text>
-      <Text style={styles.tagline}>Spot the errors, level up your skills</Text>
-
-      {/* Form card */}
-      <View style={styles.card}>
-        <Text style={styles.label}>Email</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your email"
-          placeholderTextColor={theme.colors.textMuted}
-          autoCapitalize="none"
-          keyboardType="email-address"
-          value={email}
-          onChangeText={setEmail}
-          editable={!loading}
-        />
-
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your password"
-          placeholderTextColor={theme.colors.textMuted}
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-          editable={!loading}
-        />
-
-        {errorMessage ? (
-          <Text
-            style={{
-              color: theme.colors.error || "red",
-              marginBottom: 16,
-              fontWeight: "600",
-              textAlign: "center",
-            }}
-          >
-            {errorMessage}
+          {/* Title */}
+          <Text style={styles.appName}>ErrSpotter</Text>
+          <Text style={styles.tagline}>
+            Spot the errors, level up your skills
           </Text>
-        ) : null}
 
-        <Pressable onPress={() => handleAuth(false)} disabled={loading}>
-          <LinearGradient
-            colors={[
-              theme.colors.brandGradientStart,
-              theme.colors.brandGradientEnd,
-            ]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.button}
-          >
-            <Text style={styles.buttonText}>
-              {loading ? "Loading..." : "Log In"}
-            </Text>
-          </LinearGradient>
-        </Pressable>
+          {/* Form card */}
+          <View style={styles.card}>
+            <Text style={styles.label}>Email</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your email"
+              placeholderTextColor={theme.colors.textMuted}
+              autoCapitalize="none"
+              keyboardType="email-address"
+              value={email}
+              onChangeText={setEmail}
+              editable={!loading}
+            />
 
-        <Pressable
-          onPress={() => handleAuth(true)}
-          disabled={loading}
-          style={{ marginTop: 12, alignItems: "center" }}
-        >
-          <Text style={{ color: theme.colors.brand, fontWeight: "600" }}>
-            New here? Sign Up
-          </Text>
-        </Pressable>
-      </View>
-    </View>
+            <Text style={styles.label}>Password</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your password"
+              placeholderTextColor={theme.colors.textMuted}
+              secureTextEntry
+              value={password}
+              onChangeText={setPassword}
+              editable={!loading}
+            />
+
+            {errorMessage ? (
+              <Text
+                style={{
+                  color: theme.colors.error || "red",
+                  marginBottom: 16,
+                  fontWeight: "600",
+                  textAlign: "center",
+                }}
+              >
+                {errorMessage}
+              </Text>
+            ) : null}
+
+            <Pressable onPress={() => handleAuth(false)} disabled={loading}>
+              <LinearGradient
+                colors={[
+                  theme.colors.brandGradientStart,
+                  theme.colors.brandGradientEnd,
+                ]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.button}
+              >
+                <Text style={styles.buttonText}>
+                  {loading ? "Loading..." : "Log In"}
+                </Text>
+              </LinearGradient>
+            </Pressable>
+
+            <Pressable
+              onPress={() => handleAuth(true)}
+              disabled={loading}
+              style={{ marginTop: 12, alignItems: "center" }}
+            >
+              <Text style={{ color: theme.colors.brand, fontWeight: "600" }}>
+                New here? Sign Up
+              </Text>
+            </Pressable>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </Screen>
   );
 };
 
 const styles = StyleSheet.create({
   page: {
-    flex: 1,
-    backgroundColor: theme.colors.pageBackground,
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: theme.colors.black,
+    paddingHorizontal: 16,
+    paddingVertical: 20,
   },
   logoWrap: {
     marginBottom: 20,
